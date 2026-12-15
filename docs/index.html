@@ -497,8 +497,27 @@ async function init(){
     const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
     if(r.ok){ const j=await r.json(); if(j&&j.region) D=j; }
   }catch(e){}
-  setFresh(); regionPage(); areasPage();
+  setFresh(); regionPage(); areasPage(); routeFromHash();
 }
+// ---- deep links: #areas, #area/<name>, #territory/<name> (used by the Home Screen widget) ----
+function routeFromHash(){
+  const h=decodeURIComponent((location.hash||'').replace(/^#/,'')).trim();
+  if(!h) return;
+  const go=p=>pager.scrollTo({left:pager.clientWidth*p, behavior:'auto'});
+  if(/^areas?$/i.test(h)){ go(1); return; }
+  let m=h.match(/^area\/(.+)$/i);
+  if(m){
+    const i=D.areas.findIndex(a=>a.name.toLowerCase()===m[1].toLowerCase());
+    go(1); if(i>=0) setTimeout(()=>openDetail('area',i),120); return;
+  }
+  m=h.match(/^territory\/(.+)$/i);
+  if(m){
+    const i=D.territories.findIndex(t=>t.name.toLowerCase()===m[1].toLowerCase());
+    if(i>=0) setTimeout(()=>openDetail('territory',i),120); return;
+  }
+}
+window.addEventListener('hashchange',()=>{ if(sheetStack.length) closeSheet(); routeFromHash(); });
+
 init();
 </script>
 </body>
