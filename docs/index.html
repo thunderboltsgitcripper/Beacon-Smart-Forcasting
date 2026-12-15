@@ -452,38 +452,89 @@ function toast(msg,err){
   t.className='toast show'+(err?' err':''); clearTimeout(t._h);
   t._h=setTimeout(()=>t.className='toast', err?7000:4000);
 }
-const NO_BACKEND='No collector here to refresh from. This shared page can’t log in to Beacon itself — open the app from your computer’s local server (see README), where the ↻ button logs in and updates for you.';
-// Pages/shared mode: reload the latest data file the hourly cloud collector committed.
-async function reloadData(){
+const NO_BACKEND='Couldn’t reach the collector. Showing the last data the scheduled run committed.';
+
+// refresh_endpoint lives in config.json so the Worker URL can change without
+// touching this file. Empty/missing endpoint => button just re-pulls the data file.
+let CFG={};
+async function loadCfg(){
+  try{
+    const r=await fetch('./config.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){ const j=await r.json(); if(j&&typeof j==='object') CFG=j; }
+  }catch(e){}
+}
+
+// Pull the latest data file the collector committed.
+async function reloadData(quiet){
   const btn=document.getElementById('refreshbtn');
   try{
     const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok) throw 0;
     const j=await r.json(); if(!j||!j.region) throw 0;
     D=j; regionPage(); areasPage(); setFresh();
-    toast('Loaded latest — '+(D.meta.last_actual_update||'')+(D.meta.backend_connected?'':' (auto-updates hourly)'));
-  }catch(e){ toast(NO_BACKEND,true); }
+    if(!quiet) toast('Loaded latest — '+(D.meta.last_actual_update||''));
+  }catch(e){ if(!quiet) toast(NO_BACKEND,true); }
   finally{ if(btn) btn.classList.remove('spin'); }
 }
-async function refresh(){
-  const btn=document.getElementById('refreshbtn'); if(btn.classList.contains('spin'))return;
-  btn.classList.add('spin'); toast('Logging in & updating…');
+
+// Fetch the data file and return it only if its timestamp moved past `before`.
+async function fetchIfNewer(before){
   try{
-    let r;
-    try{ r=await fetch('/api/collect',{method:'POST'}); }
-    catch(e){ return reloadData(); }                     // no live backend → reload the hourly-collected file
-    let body=null; try{ body=await r.json(); }catch(e){}
-    // a real backend answers with {ok:...}; anything else (404/405/HTML) means no live collector → reload file
-    if(!body || typeof body.ok==='undefined'){ return reloadData(); }
-    if(body.ok===false){                                 // backend ran but login/scrape failed — report honestly
-      return toast('Couldn’t update: '+(body.failed_step?('login/scrape failed at “'+body.failed_step+'”. '):'')+(body.hint||''),true);
+    const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) return null;
+    const j=await r.json();
+    if(j&&j.region&&j.meta&&j.meta.last_actual_update&&j.meta.last_actual_update!==before) return j;
+  }catch(e){}
+  return null;
+}
+
+// Ask the cloud collector to log in to Beacon now, then wait for the new data.
+async function refresh(){
+  const btn=document.getElementById('refreshbtn');
+  if(btn.classList.contains('spin')) return;
+  const before=(D&&D.meta&&D.meta.last_actual_update)||'';
+  const ep=((CFG.refresh_endpoint)||'').trim();
+
+  btn.classList.add('spin');
+
+  // No dispatch endpoint configured -> behave as before: re-pull the file.
+  if(!ep){ toast('Checking for new data…'); return reloadData(); }
+
+  // 1. ask the Worker to start the collector
+  toast('Logging in to Beacon LiVE…');
+  let body=null, status=0;
+  try{
+    const r=await fetch(ep,{method:'POST',cache:'no-store'});
+    status=r.status;
+    try{ body=await r.json(); }catch(e){}
+  }catch(e){
+    btn.classList.remove('spin');
+    return toast('Couldn’t reach the refresh service. Check config.json / the Worker is deployed.',true);
+  }
+  if(!body||body.ok!==true){
+    btn.classList.remove('spin');
+    const why=(body&&body.error)?body.error:('HTTP '+status);
+    return toast('Couldn’t start the collector: '+why,true);
+  }
+
+  // 2. poll the data file until the capture timestamp moves
+  const WAIT_MS=5*60*1000, STEP=10000, t0=Date.now();
+  toast(body.already_running
+        ? 'A collection is already running — waiting for it…'
+        : 'Collecting from Beacon LiVE… this takes 1–3 minutes.');
+  while(Date.now()-t0 < WAIT_MS){
+    await new Promise(s=>setTimeout(s,STEP));
+    const j=await fetchIfNewer(before);
+    if(j){
+      D=j; regionPage(); areasPage(); setFresh(true);
+      btn.classList.remove('spin');
+      return toast('Updated — today '+fmtLp(D.region.today||0)+' · MTD '+fmtLp(D.region.mtd));
     }
-    D=await fetch('/api/iphone').then(x=>x.json());      // success → load the fresh data
-    regionPage(); areasPage();
-    document.getElementById('fresh').innerHTML='Actuals: <b>'+(D.meta.last_actual_update||'—')+'</b><br><span class="st" style="color:var(--green)">● updated just now</span>';
-    toast('Updated — today '+fmtLp(D.region.today||0)+' · MTD '+fmtLp(D.region.mtd));
-  }catch(err){ toast(NO_BACKEND,true); }
-  finally{ btn.classList.remove('spin'); }
+    const el=Math.round((Date.now()-t0)/1000);
+    toast('Collecting from Beacon LiVE… '+el+'s');
+  }
+  btn.classList.remove('spin');
+  toast('The collector started but new data hasn’t landed yet. Check the Actions tab, then pull to refresh.',true);
 }
 // ---------- pager dots ----------
 const pager=document.getElementById('pager'), dots=[...document.getElementById('dots').children];
@@ -493,6 +544,7 @@ window.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetStack.length)clo
 
 // On load: pull the latest data file (updated hourly by the cloud collector); fall back to embedded.
 async function init(){
+  await loadCfg();
   try{
     const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
     if(r.ok){ const j=await r.json(); if(j&&j.region) D=j; }

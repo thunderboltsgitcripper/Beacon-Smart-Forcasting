@@ -2,10 +2,11 @@ name: Beacon hourly collect
 
 on:
   schedule:
-    # GitHub's scheduler is best-effort: slots get delayed or skipped under load.
-    # Two slots per hour so a missed one is picked up within ~30 min.
-    - cron: '35 * * * *'
-    - cron: '5 * * * *'
+    # GitHub's scheduler is BEST-EFFORT: slots are routinely delayed 10-60 min
+    # or dropped entirely on free public repos. Four slots an hour means a
+    # dropped slot costs ~15 min instead of ~30. Minutes are deliberately off
+    # the hour/half-hour, where queue contention is worst.
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
@@ -13,11 +14,12 @@ permissions:
 
 concurrency:
   group: beacon-collect
-  cancel-in-progress: false
+  cancel-in-progress: false    # never kill a scrape that is mid-flight
 
 jobs:
   collect:
     runs-on: ubuntu-latest
+    timeout-minutes: 12        # a hung run must NOT hold the concurrency group
     steps:
       - uses: actions/checkout@v4
 
@@ -25,10 +27,24 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Install Playwright + Chromium
+      # Chromium is ~130MB and dominates run time. Caching it turns a ~2 min
+      # download into a few seconds, so runs finish well inside the timeout.
+      - name: Cache Playwright browsers
+        id: pwcache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-chromium-${{ runner.os }}-v1
+
+      - name: Install Playwright
+        run: pip install playwright
+
+      - name: Install Chromium (cached)
         run: |
-          pip install playwright
-          python -m playwright install --with-deps chromium
+          # System libs are apt packages and are never cached, so always run
+          # install-deps; the browser binary itself comes from the cache.
+          python -m playwright install-deps chromium
+          python -m playwright install chromium
 
       - name: Log in to Beacon, scrape, recompute, rebuild
         env:
@@ -48,8 +64,11 @@ jobs:
           git config user.email "beacon-bot@users.noreply.github.com"
           git add app/data.js app/iphone_data.json app/iphone_data.js docs/iphone_data.json data/dashboard_capture.json backend/beacon.db 2>/dev/null || true
           if git diff --cached --quiet; then
-            echo "no changes this run"
+            # Visible in the log so a quiet run is distinguishable from a dead one
+            echo "::notice::run completed, portal data unchanged - nothing to commit"
           else
             git commit -m "hourly collect $(date -u +%FT%TZ)"
+            # The bot and a scheduled slot can race; rebase instead of failing
+            git pull --rebase --autostash origin main || true
             git push
           fi
