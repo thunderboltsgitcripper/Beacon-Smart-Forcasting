@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Beacon">
+<meta name="theme-color" content="#000000">
+<title>Beacon — Sales Intelligence</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"Beacon Sales Intelligence","short_name":"Beacon","start_url":".","display":"standalone","background_color":"%23000000","theme_color":"%23000000","icons":[{"src":"data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 180 180%27%3E%3Crect width=%27180%27 height=%27180%27 rx=%2740%27 fill=%27black%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2742%27 fill=%27none%27 stroke=%27%23bf5af2%27 stroke-width=%2712%27/%3E%3Ccircle cx=%2790%27 cy=%2790%27 r=%2714%27 fill=%27%23bf5af2%27/%3E%3C/svg%3E","sizes":"180x180","type":"image/svg+xml"}]}'>
+<style>
+:root{
+  --bg:#000000; --s1:#0e0e10; --s2:#1a1a1d; --s3:#242427; --hair:rgba(255,255,255,.09);
+  --ink:#f5f5f7; --ink2:#c7c7cc; --muted:#8e8e93; --faint:#636366;
+  --purple:#bf5af2; --purple2:#9644d6; --purple-soft:rgba(191,90,242,.16);
+  --green:#30d158; --green-soft:rgba(48,209,88,.16);
+  --red:#ff453a; --red-soft:rgba(255,69,58,.16);
+  --blue:#0a84ff; --amber:#ff9f0a;
+  --font:-apple-system,"SF Pro Display","SF Pro Text",BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{height:100%;background:var(--bg)}
+body{font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden;
+  font-size:15px;line-height:1.4}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* top status bar */
+.top{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 20px 10px;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg,rgba(0,0,0,.92),rgba(0,0,0,.6) 70%,transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.top .mark{width:10px;height:10px;border-radius:50%;background:var(--purple);box-shadow:0 0 14px var(--purple)}
+.top b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.top .fresh{margin-left:auto;font-size:11px;color:var(--muted);text-align:right;line-height:1.3}
+.top .fresh .st{color:var(--amber);font-weight:600}
+.refreshbtn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--hair);
+  background:var(--s2);color:var(--purple);display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s}
+.refreshbtn:active{transform:scale(.92);background:var(--s3)}
+.refreshbtn svg{width:19px;height:19px}
+.refreshbtn.spin svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 54px);transform:translate(-50%,20px);
+  z-index:60;max-width:88%;background:var(--s3);color:var(--ink);border:1px solid var(--hair);border-radius:14px;
+  padding:12px 16px;font-size:13px;line-height:1.4;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transition:opacity .25s,transform .25s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast.err{border-color:rgba(255,159,10,.4)}
+
+/* horizontal pager */
+.pager{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
+  scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.page{flex:0 0 100%;scroll-snap-align:start;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(env(safe-area-inset-top) + 64px) 18px calc(env(safe-area-inset-bottom) + 86px)}
+.dots{position:fixed;bottom:calc(env(safe-area-inset-bottom) + 20px);left:0;right:0;z-index:30;
+  display:flex;gap:7px;justify-content:center}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:.3s}
+.dot.on{background:var(--ink);width:22px;border-radius:4px}
+.pgtitle{font-size:13px;color:var(--muted);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-bottom:12px}
+.swipehint{font-size:12px;color:var(--faint);margin-top:14px;text-align:center;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* hero (region) */
+.hero{border-radius:26px;padding:22px 20px;position:relative;overflow:hidden;border:1px solid var(--hair)}
+.hero.green{background:radial-gradient(120% 130% at 100% 0%,var(--green-soft),transparent 60%),var(--s1)}
+.hero.purple{background:radial-gradient(130% 140% at 100% 0%,rgba(191,90,242,.28),transparent 60%),radial-gradient(120% 120% at 0% 100%,rgba(150,68,214,.18),transparent 55%),var(--s1)}
+.hero.red{background:radial-gradient(120% 130% at 100% 0%,var(--red-soft),transparent 60%),var(--s1)}
+.statuspill{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;
+  padding:6px 12px;border-radius:980px}
+.statuspill .led{width:8px;height:8px;border-radius:50%}
+.s-green{background:var(--green-soft);color:var(--green)} .s-green .led{background:var(--green)}
+.s-purple{background:var(--purple-soft);color:var(--purple)} .s-purple .led{background:var(--purple);box-shadow:0 0 10px var(--purple)}
+.s-red{background:var(--red-soft);color:var(--red)} .s-red .led{background:var(--red)}
+.s-neutral{background:var(--s3);color:var(--muted)} .s-neutral .led{background:var(--muted)}
+.hero .cap{font-size:12.5px;color:var(--muted);margin-top:16px;font-weight:500}
+.hero .big{font-size:clamp(46px,15vw,64px);font-weight:600;letter-spacing:-.04em;line-height:1;margin-top:4px}
+.hero .big .u{font-size:.38em;color:var(--muted);margin-left:5px;letter-spacing:0}
+.hero .ach{margin-top:10px;font-size:15px;font-weight:600}
+.hero .sub{font-size:13px;color:var(--ink2);margin-top:3px}
+
+/* metric grid */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:16px}
+.m{background:var(--s1);border:1px solid var(--hair);border-radius:18px;padding:14px 15px}
+.m .l{font-size:11.5px;color:var(--muted);font-weight:500}
+.m .v{font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:5px}
+.m .d{font-size:11.5px;margin-top:2px;font-weight:600}
+.m.wide{grid-column:1 / -1}
+.m.await{opacity:.6}
+.up{color:var(--green)}.down{color:var(--red)}.pur{color:var(--purple)}
+.bar{height:6px;border-radius:980px;background:var(--s3);overflow:hidden;margin-top:9px}
+.bar>i{display:block;height:100%;border-radius:980px}
+
+/* section head */
+.sec{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.03em;text-transform:uppercase;margin:22px 2px 11px}
+
+/* area / territory cards */
+.cards{display:grid;gap:11px}
+.uc{background:var(--s1);border:1px solid var(--hair);border-radius:18px;padding:15px 16px;cursor:pointer;
+  position:relative;transition:transform .12s,background .2s;overflow:hidden}
+.uc:active{transform:scale(.985);background:var(--s2)}
+.uc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px}
+.uc.green::before{background:var(--green)}.uc.purple::before{background:var(--purple)}
+.uc.red::before{background:var(--red)}.uc.neutral::before{background:var(--faint)}
+.uc .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.uc .nm{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.uc .chevron{color:var(--faint);font-size:18px}
+.uc .row{display:flex;gap:16px;margin-top:11px;flex-wrap:wrap}
+.uc .cell .cl{font-size:10.5px;color:var(--muted);font-weight:500}
+.uc .cell .cv{font-size:16px;font-weight:600;margin-top:2px}
+.uc .qtag{position:absolute;top:13px;right:14px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:980px}
+.qtag.purple{background:var(--purple-soft);color:var(--purple)}
+.qtag.green{background:var(--green-soft);color:var(--green)}
+.qtag.red{background:var(--red-soft);color:var(--red)}
+.qtag.neutral{background:var(--s3);color:var(--muted)}
+
+/* detail sheet */
+.sheet{position:fixed;inset:0;z-index:40;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:calc(env(safe-area-inset-top) + 56px) 18px calc(env(safe-area-inset-bottom) + 30px);
+  transform:translateX(100%);transition:transform .34s cubic-bezier(.3,.7,.3,1);will-change:transform}
+.sheet.on{transform:none}
+.sheetbar{position:fixed;top:0;left:0;right:0;z-index:41;padding:calc(env(safe-area-inset-top) + 9px) 16px 9px;
+  display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hair);transform:translateX(100%);transition:transform .34s}
+.sheetbar.on{transform:none}
+.back{display:flex;align-items:center;gap:4px;color:var(--blue);font-size:16px;font-weight:500;cursor:pointer;background:none;border:none;font-family:inherit}
+.sheetbar .ttl{font-size:15px;font-weight:600;margin-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh{font-size:12.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.dbig{font-size:40px;font-weight:600;letter-spacing:-.03em;margin:2px 0 2px}
+.dbig .u{font-size:.4em;color:var(--muted);margin-left:4px}
+
+/* spark */
+.spark{width:100%;height:56px;display:block;margin-top:8px}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+.await-tag{font-size:10px;color:var(--amber);font-weight:600;background:rgba(255,159,10,.12);padding:2px 7px;border-radius:6px}
+.actual-tag{font-size:10.5px;color:var(--green);font-weight:700;background:var(--green-soft);padding:3px 9px;border-radius:980px;letter-spacing:.02em}
+.fcast-tag{font-size:9.5px;color:var(--blue);font-weight:700;background:rgba(10,132,255,.14);padding:1px 6px;border-radius:5px;vertical-align:middle;letter-spacing:.03em;text-transform:uppercase}
+.mini-tag{font-size:9.5px;color:var(--muted);font-weight:600;background:var(--s3);padding:1px 6px;border-radius:5px;vertical-align:middle}
+.m.fcast{border-color:rgba(10,132,255,.28);background:linear-gradient(180deg,rgba(10,132,255,.06),transparent)}
+.todayline{margin-top:10px;font-size:14px;display:flex;align-items:center;gap:7px}
+.todayline b{color:var(--green)}
+.todaydot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+/* today cash/credit split box — Apple ecosystem palette */
+.splitbox{background:var(--s1);border:1px solid var(--hair);border-radius:22px;padding:18px}
+.splittop{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.splittop .sl{font-size:12px;color:var(--muted)}
+.splittop .sv{font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--green)}
+.splitday{font-size:11.5px;color:var(--faint)}
+.splitbar{display:flex;height:46px;border-radius:14px;overflow:hidden;gap:3px;background:transparent}
+.splitbar .seg{display:flex;align-items:center;justify-content:center;min-width:3px;position:relative;transition:flex .5s cubic-bezier(.3,.7,.3,1)}
+.splitbar .seg span{font-size:13px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.splitbar .seg.cash{background:linear-gradient(135deg,#30D158,#34C759 55%,#2fb350);border-radius:10px 4px 4px 10px;box-shadow:0 0 18px rgba(48,209,88,.35)}
+.splitbar .seg.credit{background:linear-gradient(135deg,#0A84FF,#5E5CE6);border-radius:4px 10px 10px 4px;box-shadow:0 0 18px rgba(10,132,255,.35)}
+.splitbar .seg:only-child{border-radius:12px}
+.splitlegend{display:flex;gap:24px;margin-top:16px}
+.sl-item{display:flex;align-items:center;gap:9px}
+.sdot{width:11px;height:11px;border-radius:4px;flex:0 0 auto}
+.sdot.cash{background:linear-gradient(135deg,#30D158,#34C759);box-shadow:0 0 8px rgba(48,209,88,.5)}
+.sdot.credit{background:linear-gradient(135deg,#0A84FF,#5E5CE6);box-shadow:0 0 8px rgba(10,132,255,.5)}
+.slt .sll{font-size:11.5px;color:var(--muted)}
+.slt .slv{font-size:17px;font-weight:600;letter-spacing:-.01em}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--muted);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend i{width:9px;height:9px;border-radius:3px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="top">
+  <span class="mark"></span><b>Beacon Pharma</b>
+  <div class="fresh" id="fresh"></div>
+  <button class="refreshbtn" id="refreshbtn" onclick="refresh()" title="Log in & update now" aria-label="Refresh">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-2.6-6.4M21 3v5h-5"/></svg>
+  </button>
+</div>
+<div class="toast" id="toast"></div>
+
+<div class="pager" id="pager">
+  <section class="page" id="pg-region"></section>
+  <section class="page" id="pg-areas"></section>
+</div>
+<div class="dots" id="dots"><span class="dot on"></span><span class="dot"></span></div>
+
+<div class="sheetbar" id="sheetbar"><button class="back" onclick="closeSheet()">‹ Back</button><span class="ttl" id="sheet-ttl"></span></div>
+<div class="sheet" id="sheet"></div>
+
+<script>
+window.BEACON_IOS={"meta":{"region_label":"REGION \u2014 BEACON PHARMA","month":"December 2026","as_on_day":15,"days_in_month":31,"quarter":"Q4 2026 (Oct\u2013Dec)","last_actual_update":"2026-12-15T13:07:00+06:00","last_forecast_calc":"2026-12-15","source":"Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)","backend_connected":false,"connection":"manual capture \u00b7 hourly collector not yet running","next_refresh":"when the hourly collector runs on an always-on host (see README_AUTONOMOUS.md)","daily_data":"not exposed by portal \u2014 today/per-day fields await daily capture"},"region":{"name":"Beacon Pharma \u2014 B.BARIA","code":"R0028","mtd":25918046,"current_ach":66.8,"lm_ason":28404547,"same_date_diff":-2486501,"same_date_pct":-8.8,"remaining_to_target":12905954,"target_met":false,"over_amount":0,"expected_month_end":39864506,"expected_ach":102.7,"lo":37628189,"hi":42100823,"history_matched":true,"yoy_factor":1.1804,"m_target":38824000,"quarterly":{"q_actual":112164694,"q_target":125873000,"q_ach":89.1},"status":"green","today":132722,"today_cash":119652,"today_credit":13070,"daily":[{"date":"2026-12-15","sales":132722,"derived":false,"flag":false}],"daily_available":true},"areas":[{"name":"Bhairab","code":"A0024","mtd":3252603,"current_ach":62.2,"lm_ason":3152478,"same_date_diff":100125,"same_date_pct":3.2,"remaining_to_target":1977397,"target_met":false,"over_amount":0,"expected_month_end":5796543,"expected_ach":110.8,"lo":5579500,"hi":6013585,"history_matched":true,"yoy_factor":1.1905,"m_target":5230000,"quarterly":{"q_actual":14642535,"q_target":16890000,"q_ach":86.7},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B. Baria-A","code":"A0076","mtd":3815866,"current_ach":63.4,"lm_ason":4178879,"same_date_diff":-363013,"same_date_pct":-8.7,"remaining_to_target":2199134,"target_met":false,"over_amount":0,"expected_month_end":6418525,"expected_ach":106.7,"lo":6211185,"hi":6625866,"history_matched":true,"yoy_factor":1.1998,"m_target":6015000,"quarterly":{"q_actual":17505999,"q_target":19545000,"q_ach":89.6},"status":"green","today":57445,"today_cash":51571,"today_credit":5874,"daily":[{"date":"2026-12-15","sales":57445,"derived":false,"flag":false}],"daily_available":true},{"name":"Nabinagar","code":"A0158","mtd":3863829,"current_ach":73.9,"lm_ason":4169418,"same_date_diff":-305589,"same_date_pct":-7.3,"remaining_to_target":1361171,"target_met":false,"over_amount":0,"expected_month_end":5846836,"expected_ach":111.9,"lo":5632934,"hi":6060738,"history_matched":true,"yoy_factor":1.1955,"m_target":5225000,"quarterly":{"q_actual":16270028,"q_target":16725000,"q_ach":97.3},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Madhabpur","code":"A0188","mtd":2130513,"current_ach":49.7,"lm_ason":2811876,"same_date_diff":-681363,"same_date_pct":-24.2,"remaining_to_target":2159487,"target_met":false,"over_amount":0,"expected_month_end":3039665,"expected_ach":70.9,"lo":2732590,"hi":3346739,"history_matched":true,"yoy_factor":1.0496,"m_target":4290000,"quarterly":{"q_actual":9760888,"q_target":13920000,"q_ach":70.1},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B. Baria-B","code":"A0196","mtd":4176135,"current_ach":70.2,"lm_ason":4523382,"same_date_diff":-347247,"same_date_pct":-7.7,"remaining_to_target":1774865,"target_met":false,"over_amount":0,"expected_month_end":6709813,"expected_ach":112.8,"lo":6176503,"hi":7243123,"history_matched":true,"yoy_factor":1.2447,"m_target":5951000,"quarterly":{"q_actual":18107862,"q_target":19353000,"q_ach":93.6},"status":"green","today":75277,"today_cash":68081,"today_credit":7196,"daily":[{"date":"2026-12-15","sales":75277,"derived":false,"flag":false}],"daily_available":true},{"name":"JIMCH","code":"A0210","mtd":2837970,"current_ach":69.7,"lm_ason":2669279,"same_date_diff":168691,"same_date_pct":6.3,"remaining_to_target":1232030,"target_met":false,"over_amount":0,"expected_month_end":4378450,"expected_ach":107.6,"lo":4204429,"hi":4552471,"history_matched":true,"yoy_factor":1.1533,"m_target":4070000,"quarterly":{"q_actual":11585462,"q_target":13110000,"q_ach":88.4},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bancharampur","code":"A0233","mtd":2171104,"current_ach":56.1,"lm_ason":2666008,"same_date_diff":-494904,"same_date_pct":-18.6,"remaining_to_target":1698896,"target_met":false,"over_amount":0,"expected_month_end":2940880,"expected_ach":76.0,"lo":2605629,"hi":3276132,"history_matched":true,"yoy_factor":1.0462,"m_target":3870000,"quarterly":{"q_actual":9375566,"q_target":12510000,"q_ach":74.9},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nasirnagor","code":"A0271","mtd":3670027,"current_ach":85.5,"lm_ason":4233228,"same_date_diff":-563201,"same_date_pct":-13.3,"remaining_to_target":619973,"target_met":false,"over_amount":0,"expected_month_end":4810505,"expected_ach":112.1,"lo":4275672,"hi":5345339,"history_matched":true,"yoy_factor":1.3008,"m_target":4290000,"quarterly":{"q_actual":14916356,"q_target":13920000,"q_ach":107.2},"status":"purple","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false}],"territories":[{"name":"B.Baria-9","code":"T1579","area":"B. Baria-A","mtd":394177,"current_ach":71.7,"lm_ason":364282,"same_date_diff":29895,"same_date_pct":8.2,"remaining_to_target":155823,"target_met":false,"over_amount":0,"expected_month_end":613454,"expected_ach":111.5,"lo":539388,"hi":687519,"history_matched":true,"yoy_factor":1.3295,"m_target":550000,"quarterly":{"q_actual":1625165,"q_target":1860000,"q_ach":87.4},"status":"green","today":6709,"today_cash":4433,"today_credit":2276,"daily":[{"date":"2026-12-15","sales":6709,"derived":false,"flag":false}],"daily_available":true},{"name":"B.Baria-3","code":"T0347","area":"B. Baria-A","mtd":422085,"current_ach":63.0,"lm_ason":519498,"same_date_diff":-97413,"same_date_pct":-18.8,"remaining_to_target":247915,"target_met":false,"over_amount":0,"expected_month_end":642106,"expected_ach":95.8,"lo":589136,"hi":695076,"history_matched":true,"yoy_factor":1.1244,"m_target":670000,"quarterly":{"q_actual":1920561,"q_target":2160000,"q_ach":88.9},"status":"red","today":11845,"today_cash":11845,"today_credit":0,"daily":[{"date":"2026-12-15","sales":11845,"derived":false,"flag":false}],"daily_available":true},{"name":"B.Baria-7","code":"T1070","area":"B. Baria-A","mtd":496214,"current_ach":67.5,"lm_ason":560216,"same_date_diff":-64002,"same_date_pct":-11.4,"remaining_to_target":238786,"target_met":false,"over_amount":0,"expected_month_end":761972,"expected_ach":103.7,"lo":719313,"hi":804630,"history_matched":true,"yoy_factor":1.1921,"m_target":735000,"quarterly":{"q_actual":2071500,"q_target":2160000,"q_ach":95.9},"status":"green","today":3598,"today_cash":0,"today_credit":3598,"daily":[{"date":"2026-12-15","sales":3598,"derived":false,"flag":false}],"daily_available":true},{"name":"TONTOR-1","code":"T1864","area":"B. Baria-A","mtd":289391,"current_ach":57.9,"lm_ason":247388,"same_date_diff":42003,"same_date_pct":17.0,"remaining_to_target":210609,"target_met":false,"over_amount":0,"expected_month_end":513486,"expected_ach":102.7,"lo":435262,"hi":591710,"history_matched":true,"yoy_factor":1.0941,"m_target":500000,"quarterly":{"q_actual":1374190,"q_target":1665000,"q_ach":82.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Akhaura-2","code":"T0867","area":"B. Baria-A","mtd":610137,"current_ach":85.9,"lm_ason":638849,"same_date_diff":-28712,"same_date_pct":-4.5,"remaining_to_target":99863,"target_met":false,"over_amount":0,"expected_month_end":911818,"expected_ach":128.4,"lo":829790,"hi":993845,"history_matched":true,"yoy_factor":1.1574,"m_target":710000,"quarterly":{"q_actual":2393541,"q_target":2280000,"q_ach":105.0},"status":"purple","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.Baria-4","code":"T0551","area":"B. Baria-A","mtd":360193,"current_ach":55.0,"lm_ason":417290,"same_date_diff":-57097,"same_date_pct":-13.7,"remaining_to_target":294807,"target_met":false,"over_amount":0,"expected_month_end":683825,"expected_ach":104.4,"lo":621835,"hi":745815,"history_matched":true,"yoy_factor":1.1294,"m_target":655000,"quarterly":{"q_actual":1823924,"q_target":2115000,"q_ach":86.2},"status":"green","today":6724,"today_cash":6724,"today_credit":0,"daily":[{"date":"2026-12-15","sales":6724,"derived":false,"flag":false}],"daily_available":true},{"name":"Akhaura-1","code":"T0348","area":"B. Baria-A","mtd":459258,"current_ach":76.5,"lm_ason":586356,"same_date_diff":-127098,"same_date_pct":-21.7,"remaining_to_target":140742,"target_met":false,"over_amount":0,"expected_month_end":597391,"expected_ach":99.6,"lo":577156,"hi":617627,"history_matched":true,"yoy_factor":1.2753,"m_target":600000,"quarterly":{"q_actual":1943225,"q_target":2115000,"q_ach":91.9},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.Baria-11(Antibiotic)","code":"T1632","area":"B. Baria-A","mtd":32124,"current_ach":64.2,"lm_ason":24227,"same_date_diff":7897,"same_date_pct":32.6,"remaining_to_target":17876,"target_met":false,"over_amount":0,"expected_month_end":68852,"expected_ach":137.7,"lo":54580,"hi":83124,"history_matched":true,"yoy_factor":1.1101,"m_target":50000,"quarterly":{"q_actual":164905,"q_target":150000,"q_ach":109.9},"status":"purple","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.Baria-1","code":"T0343","area":"B. Baria-A","mtd":345684,"current_ach":52.0,"lm_ason":376579,"same_date_diff":-30895,"same_date_pct":-8.2,"remaining_to_target":319316,"target_met":false,"over_amount":0,"expected_month_end":661214,"expected_ach":99.4,"lo":641377,"hi":681050,"history_matched":true,"yoy_factor":1.0453,"m_target":665000,"quarterly":{"q_actual":1807891,"q_target":2115000,"q_ach":85.5},"status":"red","today":5172,"today_cash":5172,"today_credit":0,"daily":[{"date":"2026-12-15","sales":5172,"derived":false,"flag":false}],"daily_available":true},{"name":"B.BARIA-15","code":"T1869","area":"B. Baria-A","mtd":155651,"current_ach":41.0,"lm_ason":137168,"same_date_diff":18483,"same_date_pct":13.5,"remaining_to_target":224349,"target_met":false,"over_amount":0,"expected_month_end":584882,"expected_ach":153.9,"lo":470194,"hi":699571,"history_matched":true,"yoy_factor":1.8207,"m_target":380000,"quarterly":{"q_actual":970710,"q_target":1245000,"q_ach":78.0},"status":"green","today":9598,"today_cash":9598,"today_credit":0,"daily":[{"date":"2026-12-15","sales":9598,"derived":false,"flag":false}],"daily_available":true},{"name":"B.BARIA-13","code":"T1773","area":"B. Baria-A","mtd":250953,"current_ach":50.2,"lm_ason":307025,"same_date_diff":-56072,"same_date_pct":-18.3,"remaining_to_target":249047,"target_met":false,"over_amount":0,"expected_month_end":471450,"expected_ach":94.3,"lo":457307,"hi":485594,"history_matched":true,"yoy_factor":1.3562,"m_target":500000,"quarterly":{"q_actual":1410388,"q_target":1680000,"q_ach":84.0},"status":"red","today":13797,"today_cash":13797,"today_credit":0,"daily":[{"date":"2026-12-15","sales":13797,"derived":false,"flag":false}],"daily_available":true},{"name":"B.BARIA-14","code":"T1868","area":"B. Baria-B","mtd":195510,"current_ach":52.8,"lm_ason":270273,"same_date_diff":-74763,"same_date_pct":-27.7,"remaining_to_target":174490,"target_met":false,"over_amount":0,"expected_month_end":461791,"expected_ach":124.8,"lo":134988,"hi":788595,"history_matched":true,"yoy_factor":2.9713,"m_target":370000,"quarterly":{"q_actual":828043,"q_target":1320000,"q_ach":62.7},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.Baria-8","code":"T1156","area":"B. Baria-B","mtd":356600,"current_ach":54.0,"lm_ason":321373,"same_date_diff":35227,"same_date_pct":11.0,"remaining_to_target":303400,"target_met":false,"over_amount":0,"expected_month_end":710345,"expected_ach":107.6,"lo":677900,"hi":742790,"history_matched":true,"yoy_factor":1.2174,"m_target":660000,"quarterly":{"q_actual":1715032,"q_target":2130000,"q_ach":80.5},"status":"green","today":14341,"today_cash":14341,"today_credit":0,"daily":[{"date":"2026-12-15","sales":14341,"derived":false,"flag":false}],"daily_available":true},{"name":"B.Baria-5","code":"T0907","area":"B. Baria-B","mtd":398892,"current_ach":62.3,"lm_ason":367095,"same_date_diff":31797,"same_date_pct":8.7,"remaining_to_target":241108,"target_met":false,"over_amount":0,"expected_month_end":829964,"expected_ach":129.7,"lo":779387,"hi":880541,"history_matched":true,"yoy_factor":1.2304,"m_target":640000,"quarterly":{"q_actual":1889671,"q_target":2070000,"q_ach":91.3},"status":"green","today":15094,"today_cash":15094,"today_credit":0,"daily":[{"date":"2026-12-15","sales":15094,"derived":false,"flag":false}],"daily_available":true},{"name":"B.Baria-2","code":"T0344","area":"B. Baria-B","mtd":443602,"current_ach":61.2,"lm_ason":442388,"same_date_diff":1214,"same_date_pct":0.3,"remaining_to_target":281398,"target_met":false,"over_amount":0,"expected_month_end":772614,"expected_ach":106.6,"lo":749436,"hi":795793,"history_matched":true,"yoy_factor":1.1372,"m_target":725000,"quarterly":{"q_actual":2046622,"q_target":2370000,"q_ach":86.4},"status":"green","today":24119,"today_cash":24119,"today_credit":0,"daily":[{"date":"2026-12-15","sales":24119,"derived":false,"flag":false}],"daily_available":true},{"name":"BIJOY NAGAR-2","code":"T1797","area":"B. Baria-B","mtd":409455,"current_ach":83.6,"lm_ason":485337,"same_date_diff":-75882,"same_date_pct":-15.6,"remaining_to_target":80545,"target_met":false,"over_amount":0,"expected_month_end":593743,"expected_ach":121.2,"lo":310273,"hi":877213,"history_matched":true,"yoy_factor":1.2268,"m_target":490000,"quarterly":{"q_actual":1543985,"q_target":1620000,"q_ach":95.3},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.Baria-6","code":"T1009","area":"B. Baria-B","mtd":715001,"current_ach":102.0,"lm_ason":778794,"same_date_diff":-63793,"same_date_pct":-8.2,"remaining_to_target":0,"target_met":true,"over_amount":14001,"expected_month_end":897419,"expected_ach":128.0,"lo":833477,"hi":961360,"history_matched":true,"yoy_factor":1.2389,"m_target":701000,"quarterly":{"q_actual":2813866,"q_target":2253000,"q_ach":124.9},"status":"purple","today":10536,"today_cash":3340,"today_credit":7196,"daily":[{"date":"2026-12-15","sales":10536,"derived":false,"flag":false}],"daily_available":true},{"name":"B.Baria-10","code":"T1580","area":"B. Baria-B","mtd":395826,"current_ach":56.1,"lm_ason":444654,"same_date_diff":-48828,"same_date_pct":-11.0,"remaining_to_target":309174,"target_met":false,"over_amount":0,"expected_month_end":781709,"expected_ach":110.9,"lo":677981,"hi":885438,"history_matched":true,"yoy_factor":1.2409,"m_target":705000,"quarterly":{"q_actual":2055092,"q_target":2100000,"q_ach":97.9},"status":"green","today":10652,"today_cash":10652,"today_credit":0,"daily":[{"date":"2026-12-15","sales":10652,"derived":false,"flag":false}],"daily_available":true},{"name":"BIJOY NAGAR-1","code":"T1264","area":"B. Baria-B","mtd":746296,"current_ach":106.6,"lm_ason":853116,"same_date_diff":-106820,"same_date_pct":-12.5,"remaining_to_target":0,"target_met":true,"over_amount":46296,"expected_month_end":857262,"expected_ach":122.5,"lo":831544,"hi":882979,"history_matched":true,"yoy_factor":1.1209,"m_target":700000,"quarterly":{"q_actual":2715479,"q_target":2250000,"q_ach":120.7},"status":"purple","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.BARIA MEDICAL COLLEGE","code":"T1725","area":"B. Baria-B","mtd":289768,"current_ach":49.1,"lm_ason":334494,"same_date_diff":-44726,"same_date_pct":-13.4,"remaining_to_target":300232,"target_met":false,"over_amount":0,"expected_month_end":624853,"expected_ach":105.9,"lo":571932,"hi":677775,"history_matched":true,"yoy_factor":null,"m_target":590000,"quarterly":{"q_actual":1634906,"q_target":1920000,"q_ach":85.2},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"B.BARIA-12","code":"T1772","area":"B. Baria-B","mtd":225184,"current_ach":60.9,"lm_ason":225859,"same_date_diff":-675,"same_date_pct":-0.3,"remaining_to_target":144816,"target_met":false,"over_amount":0,"expected_month_end":324783,"expected_ach":87.8,"lo":313744,"hi":335822,"history_matched":true,"yoy_factor":1.2271,"m_target":370000,"quarterly":{"q_actual":865166,"q_target":1320000,"q_ach":65.5},"status":"red","today":535,"today_cash":535,"today_credit":0,"daily":[{"date":"2026-12-15","sales":535,"derived":false,"flag":false}],"daily_available":true},{"name":"Bancharampur-3","code":"T1164","area":"Bancharampur","mtd":370457,"current_ach":60.2,"lm_ason":430536,"same_date_diff":-60079,"same_date_pct":-14.0,"remaining_to_target":244543,"target_met":false,"over_amount":0,"expected_month_end":502062,"expected_ach":81.6,"lo":428465,"hi":575659,"history_matched":true,"yoy_factor":1.0875,"m_target":615000,"quarterly":{"q_actual":1539726,"q_target":1995000,"q_ach":77.2},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Salimganj-1","code":"T0674","area":"Bancharampur","mtd":498718,"current_ach":61.6,"lm_ason":604308,"same_date_diff":-105590,"same_date_pct":-17.5,"remaining_to_target":311282,"target_met":false,"over_amount":0,"expected_month_end":704074,"expected_ach":86.9,"lo":663888,"hi":744259,"history_matched":true,"yoy_factor":1.053,"m_target":810000,"quarterly":{"q_actual":2211692,"q_target":2580000,"q_ach":85.7},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bancharampur-1","code":"T0071","area":"Bancharampur","mtd":285196,"current_ach":40.2,"lm_ason":434734,"same_date_diff":-149538,"same_date_pct":-34.4,"remaining_to_target":424804,"target_met":false,"over_amount":0,"expected_month_end":438460,"expected_ach":61.8,"lo":351702,"hi":525219,"history_matched":true,"yoy_factor":0.8707,"m_target":710000,"quarterly":{"q_actual":1589880,"q_target":2280000,"q_ach":69.7},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"BANCHARAMPUR-4","code":"T2119","area":"Bancharampur","mtd":86305,"current_ach":27.0,"lm_ason":107664,"same_date_diff":-21359,"same_date_pct":-19.8,"remaining_to_target":233695,"target_met":false,"over_amount":0,"expected_month_end":107386,"expected_ach":33.6,"lo":75294,"hi":139478,"history_matched":true,"yoy_factor":null,"m_target":320000,"quarterly":{"q_actual":330987,"q_target":1110000,"q_ach":29.8},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Salimganj-2","code":"T1581","area":"Bancharampur","mtd":476480,"current_ach":72.7,"lm_ason":612898,"same_date_diff":-136418,"same_date_pct":-22.3,"remaining_to_target":178520,"target_met":false,"over_amount":0,"expected_month_end":597213,"expected_ach":91.2,"lo":524895,"hi":669531,"history_matched":true,"yoy_factor":1.075,"m_target":655000,"quarterly":{"q_actual":1885839,"q_target":2115000,"q_ach":89.2},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bancharampur-2","code":"T0725","area":"Bancharampur","mtd":453948,"current_ach":59.7,"lm_ason":475868,"same_date_diff":-21920,"same_date_pct":-4.6,"remaining_to_target":306052,"target_met":false,"over_amount":0,"expected_month_end":604008,"expected_ach":79.5,"lo":550491,"hi":657524,"history_matched":true,"yoy_factor":0.9759,"m_target":760000,"quarterly":{"q_actual":1817443,"q_target":2430000,"q_ach":74.8},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bhairab-1","code":"T0072","area":"Bhairab","mtd":404953,"current_ach":59.1,"lm_ason":481912,"same_date_diff":-76959,"same_date_pct":-16.0,"remaining_to_target":280047,"target_met":false,"over_amount":0,"expected_month_end":756623,"expected_ach":110.5,"lo":558708,"hi":954539,"history_matched":true,"yoy_factor":1.1692,"m_target":685000,"quarterly":{"q_actual":1841609,"q_target":2205000,"q_ach":83.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bhairab-2","code":"T0073","area":"Bhairab","mtd":492485,"current_ach":71.9,"lm_ason":359843,"same_date_diff":132642,"same_date_pct":36.9,"remaining_to_target":192515,"target_met":false,"over_amount":0,"expected_month_end":835758,"expected_ach":122.0,"lo":713481,"hi":958035,"history_matched":true,"yoy_factor":1.1374,"m_target":685000,"quarterly":{"q_actual":2000651,"q_target":2205000,"q_ach":90.7},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Raipura-2","code":"T0908","area":"Bhairab","mtd":498661,"current_ach":75.0,"lm_ason":430207,"same_date_diff":68454,"same_date_pct":15.9,"remaining_to_target":166339,"target_met":false,"over_amount":0,"expected_month_end":825572,"expected_ach":124.1,"lo":791509,"hi":859634,"history_matched":true,"yoy_factor":1.1163,"m_target":665000,"quarterly":{"q_actual":1883133,"q_target":2145000,"q_ach":87.8},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bhairab-3","code":"T0909","area":"Bhairab","mtd":393556,"current_ach":57.5,"lm_ason":331836,"same_date_diff":61720,"same_date_pct":18.6,"remaining_to_target":291444,"target_met":false,"over_amount":0,"expected_month_end":647463,"expected_ach":94.5,"lo":628039,"hi":666887,"history_matched":true,"yoy_factor":1.0418,"m_target":685000,"quarterly":{"q_actual":1559068,"q_target":2205000,"q_ach":70.7},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bhairab-5","code":"T1582","area":"Bhairab","mtd":262327,"current_ach":38.3,"lm_ason":231121,"same_date_diff":31206,"same_date_pct":13.5,"remaining_to_target":422673,"target_met":false,"over_amount":0,"expected_month_end":886096,"expected_ach":129.4,"lo":807540,"hi":964653,"history_matched":true,"yoy_factor":1.6216,"m_target":685000,"quarterly":{"q_actual":2018410,"q_target":2205000,"q_ach":91.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bhairab-4","code":"T1265","area":"Bhairab","mtd":529781,"current_ach":77.3,"lm_ason":515167,"same_date_diff":14614,"same_date_pct":2.8,"remaining_to_target":155219,"target_met":false,"over_amount":0,"expected_month_end":778085,"expected_ach":113.6,"lo":716408,"hi":839763,"history_matched":true,"yoy_factor":1.1768,"m_target":685000,"quarterly":{"q_actual":2132274,"q_target":2205000,"q_ach":96.7},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Raipura-1","code":"T0074","area":"Bhairab","mtd":386825,"current_ach":58.2,"lm_ason":482631,"same_date_diff":-95806,"same_date_pct":-19.9,"remaining_to_target":278175,"target_met":false,"over_amount":0,"expected_month_end":628218,"expected_ach":94.5,"lo":580718,"hi":675717,"history_matched":true,"yoy_factor":1.1139,"m_target":665000,"quarterly":{"q_actual":1895330,"q_target":2145000,"q_ach":88.4},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Raipura-3","code":"T1583","area":"Bhairab","mtd":284015,"current_ach":59.8,"lm_ason":319763,"same_date_diff":-35748,"same_date_pct":-11.2,"remaining_to_target":190985,"target_met":false,"over_amount":0,"expected_month_end":495892,"expected_ach":104.4,"lo":465754,"hi":526030,"history_matched":true,"yoy_factor":1.3053,"m_target":475000,"quarterly":{"q_actual":1312059,"q_target":1575000,"q_ach":83.3},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"JIMCH-2","code":"T0611","area":"JIMCH","mtd":614697,"current_ach":82.5,"lm_ason":462881,"same_date_diff":151816,"same_date_pct":32.8,"remaining_to_target":130303,"target_met":false,"over_amount":0,"expected_month_end":906139,"expected_ach":121.6,"lo":799554,"hi":1012724,"history_matched":true,"yoy_factor":1.1851,"m_target":745000,"quarterly":{"q_actual":2157385,"q_target":2385000,"q_ach":90.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"JIMCH-4","code":"T1726","area":"JIMCH","mtd":448968,"current_ach":67.5,"lm_ason":364966,"same_date_diff":84002,"same_date_pct":23.0,"remaining_to_target":216032,"target_met":false,"over_amount":0,"expected_month_end":779767,"expected_ach":117.3,"lo":698054,"hi":861480,"history_matched":true,"yoy_factor":1.3736,"m_target":665000,"quarterly":{"q_actual":1813370,"q_target":2145000,"q_ach":84.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Kuliarchar","code":"T0076","area":"JIMCH","mtd":616524,"current_ach":78.5,"lm_ason":654326,"same_date_diff":-37802,"same_date_pct":-5.8,"remaining_to_target":168476,"target_met":false,"over_amount":0,"expected_month_end":883665,"expected_ach":112.6,"lo":857155,"hi":910175,"history_matched":true,"yoy_factor":1.1592,"m_target":785000,"quarterly":{"q_actual":2556793,"q_target":2505000,"q_ach":102.1},"status":"purple","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"JIMCH-1","code":"T0075","area":"JIMCH","mtd":518060,"current_ach":74.5,"lm_ason":518171,"same_date_diff":-111,"same_date_pct":-0.0,"remaining_to_target":176940,"target_met":false,"over_amount":0,"expected_month_end":750444,"expected_ach":108.0,"lo":727931,"hi":772958,"history_matched":true,"yoy_factor":1.0505,"m_target":695000,"quarterly":{"q_actual":2020224,"q_target":2235000,"q_ach":90.4},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"JIMCH-3","code":"T1337","area":"JIMCH","mtd":370101,"current_ach":56.5,"lm_ason":390699,"same_date_diff":-20598,"same_date_pct":-5.3,"remaining_to_target":284899,"target_met":false,"over_amount":0,"expected_month_end":664117,"expected_ach":101.4,"lo":641149,"hi":687086,"history_matched":true,"yoy_factor":1.1492,"m_target":655000,"quarterly":{"q_actual":1765249,"q_target":2115000,"q_ach":83.5},"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Belabo","code":"T1048","area":"JIMCH","mtd":269621,"current_ach":51.4,"lm_ason":278236,"same_date_diff":-8615,"same_date_pct":-3.1,"remaining_to_target":255379,"target_met":false,"over_amount":0,"expected_month_end":402473,"expected_ach":76.7,"lo":370672,"hi":434273,"history_matched":true,"yoy_factor":1.024,"m_target":525000,"quarterly":{"q_actual":1272439,"q_target":1725000,"q_ach":73.8},"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Chunarughat-2","code":"T1429","area":"Madhabpur","mtd":112954,"current_ach":25.7,"lm_ason":125166,"same_date_diff":-12212,"same_date_pct":-9.8,"remaining_to_target":327046,"target_met":false,"over_amount":0,"expected_month_end":221749,"expected_ach":50.4,"lo":159334,"hi":284164,"history_matched":true,"yoy_factor":1.0,"m_target":440000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"SHEYESTAGONJ","code":"T0802","area":"Madhabpur","mtd":279352,"current_ach":42.0,"lm_ason":361121,"same_date_diff":-81769,"same_date_pct":-22.6,"remaining_to_target":385648,"target_met":false,"over_amount":0,"expected_month_end":454066,"expected_ach":68.3,"lo":440444,"hi":467688,"history_matched":false,"yoy_factor":null,"m_target":665000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Madhabpur-1","code":"T0328","area":"Madhabpur","mtd":410788,"current_ach":59.5,"lm_ason":562376,"same_date_diff":-151588,"same_date_pct":-27.0,"remaining_to_target":279212,"target_met":false,"over_amount":0,"expected_month_end":525327,"expected_ach":76.1,"lo":490647,"hi":560006,"history_matched":true,"yoy_factor":1.0,"m_target":690000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Madhabpur-3","code":"T1028","area":"Madhabpur","mtd":238499,"current_ach":50.7,"lm_ason":317049,"same_date_diff":-78550,"same_date_pct":-24.8,"remaining_to_target":231501,"target_met":false,"over_amount":0,"expected_month_end":298687,"expected_ach":63.6,"lo":253390,"hi":343984,"history_matched":true,"yoy_factor":1.0,"m_target":470000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Madhabpur-2","code":"T0801","area":"Madhabpur","mtd":363655,"current_ach":42.3,"lm_ason":427709,"same_date_diff":-64054,"same_date_pct":-15.0,"remaining_to_target":496345,"target_met":false,"over_amount":0,"expected_month_end":544342,"expected_ach":63.3,"lo":402855,"hi":685828,"history_matched":true,"yoy_factor":1.0,"m_target":860000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Chunarughat-1","code":"T0329","area":"Madhabpur","mtd":236909,"current_ach":49.9,"lm_ason":373549,"same_date_diff":-136640,"same_date_pct":-36.6,"remaining_to_target":238091,"target_met":false,"over_amount":0,"expected_month_end":345318,"expected_ach":72.7,"lo":334958,"hi":355677,"history_matched":true,"yoy_factor":1.0,"m_target":475000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"MADHABPUR-4","code":"T1158","area":"Madhabpur","mtd":488355,"current_ach":70.8,"lm_ason":644906,"same_date_diff":-156551,"same_date_pct":-24.3,"remaining_to_target":201645,"target_met":false,"over_amount":0,"expected_month_end":579530,"expected_ach":84.0,"lo":562144,"hi":596916,"history_matched":true,"yoy_factor":1.0,"m_target":690000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nabinagar-1","code":"T0346","area":"Nabinagar","mtd":691731,"current_ach":79.1,"lm_ason":748625,"same_date_diff":-56894,"same_date_pct":-7.6,"remaining_to_target":183269,"target_met":false,"over_amount":0,"expected_month_end":970423,"expected_ach":110.9,"lo":850836,"hi":1090010,"history_matched":true,"yoy_factor":1.0,"m_target":875000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"NABINAGAR-5","code":"T1771","area":"Nabinagar","mtd":607395,"current_ach":86.8,"lm_ason":553356,"same_date_diff":54039,"same_date_pct":9.8,"remaining_to_target":92605,"target_met":false,"over_amount":0,"expected_month_end":827750,"expected_ach":118.3,"lo":802918,"hi":852582,"history_matched":false,"yoy_factor":null,"m_target":700000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nabinagar-2","code":"T0536","area":"Nabinagar","mtd":420831,"current_ach":64.7,"lm_ason":454640,"same_date_diff":-33809,"same_date_pct":-7.4,"remaining_to_target":229169,"target_met":false,"over_amount":0,"expected_month_end":642270,"expected_ach":98.8,"lo":572155,"hi":712385,"history_matched":true,"yoy_factor":null,"m_target":650000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bangura-2","code":"T1169","area":"Nabinagar","mtd":506052,"current_ach":65.3,"lm_ason":482747,"same_date_diff":23305,"same_date_pct":4.8,"remaining_to_target":268948,"target_met":false,"over_amount":0,"expected_month_end":862404,"expected_ach":111.3,"lo":806102,"hi":918706,"history_matched":true,"yoy_factor":1.0,"m_target":775000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Bangura-1","code":"T0828","area":"Nabinagar","mtd":626679,"current_ach":80.9,"lm_ason":734529,"same_date_diff":-107850,"same_date_pct":-14.7,"remaining_to_target":148321,"target_met":false,"over_amount":0,"expected_month_end":793935,"expected_ach":102.4,"lo":770117,"hi":817753,"history_matched":true,"yoy_factor":1.0,"m_target":775000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nabinagar-3","code":"T1071","area":"Nabinagar","mtd":554940,"current_ach":71.6,"lm_ason":671597,"same_date_diff":-116657,"same_date_pct":-17.4,"remaining_to_target":220060,"target_met":false,"over_amount":0,"expected_month_end":747092,"expected_ach":96.4,"lo":693453,"hi":800732,"history_matched":true,"yoy_factor":null,"m_target":775000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nabinagar-4","code":"T1338","area":"Nabinagar","mtd":456201,"current_ach":67.6,"lm_ason":523923,"same_date_diff":-67722,"same_date_pct":-12.9,"remaining_to_target":218799,"target_met":false,"over_amount":0,"expected_month_end":660689,"expected_ach":97.9,"lo":640868,"hi":680510,"history_matched":false,"yoy_factor":null,"m_target":675000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nasirnagor-1","code":"T0826","area":"Nasirnagor","mtd":778006,"current_ach":116.1,"lm_ason":875053,"same_date_diff":-97047,"same_date_pct":-11.1,"remaining_to_target":0,"target_met":true,"over_amount":108006,"expected_month_end":982398,"expected_ach":146.6,"lo":952926,"hi":1011870,"history_matched":false,"yoy_factor":null,"m_target":670000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Sarail-2","code":"T1565","area":"Nasirnagor","mtd":652597,"current_ach":105.3,"lm_ason":615543,"same_date_diff":37054,"same_date_pct":6.0,"remaining_to_target":0,"target_met":true,"over_amount":32597,"expected_month_end":778663,"expected_ach":125.6,"lo":755303,"hi":802023,"history_matched":false,"yoy_factor":null,"m_target":620000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Ashugonj-1","code":"T0723","area":"Nasirnagor","mtd":688399,"current_ach":102.7,"lm_ason":789728,"same_date_diff":-101329,"same_date_pct":-12.8,"remaining_to_target":0,"target_met":true,"over_amount":18399,"expected_month_end":803411,"expected_ach":119.9,"lo":779309,"hi":827513,"history_matched":false,"yoy_factor":null,"m_target":670000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Ashugonj-2","code":"T1584","area":"Nasirnagor","mtd":294409,"current_ach":58.9,"lm_ason":278276,"same_date_diff":16133,"same_date_pct":5.8,"remaining_to_target":205591,"target_met":false,"over_amount":0,"expected_month_end":349896,"expected_ach":70.0,"lo":339399,"hi":360393,"history_matched":false,"yoy_factor":null,"m_target":500000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Sarail-1","code":"T0631","area":"Nasirnagor","mtd":561051,"current_ach":80.2,"lm_ason":659072,"same_date_diff":-98021,"same_date_pct":-14.9,"remaining_to_target":138949,"target_met":false,"over_amount":0,"expected_month_end":739213,"expected_ach":105.6,"lo":717037,"hi":761389,"history_matched":false,"yoy_factor":null,"m_target":700000,"quarterly":null,"status":"green","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"NASIRNAGOR-3","code":"T1838","area":"Nasirnagor","mtd":375480,"current_ach":73.6,"lm_ason":534149,"same_date_diff":-158669,"same_date_pct":-29.7,"remaining_to_target":134520,"target_met":false,"over_amount":0,"expected_month_end":438948,"expected_ach":86.1,"lo":425780,"hi":452116,"history_matched":false,"yoy_factor":null,"m_target":510000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false},{"name":"Nasirnagor-2","code":"T1339","area":"Nasirnagor","mtd":320085,"current_ach":51.6,"lm_ason":481408,"same_date_diff":-161323,"same_date_pct":-33.5,"remaining_to_target":299915,"target_met":false,"over_amount":0,"expected_month_end":475893,"expected_ach":76.8,"lo":461616,"hi":490170,"history_matched":false,"yoy_factor":null,"m_target":620000,"quarterly":null,"status":"red","today":0,"today_cash":0,"today_credit":0,"daily":[],"daily_available":false}],"seasonality":[{"month":"Jan","mean_nsp":23249113,"index":0.852,"cv_pct":32.0,"years":5},{"month":"Feb","mean_nsp":25072792,"index":0.919,"cv_pct":30.9,"years":5},{"month":"Mar","mean_nsp":26339303,"index":0.966,"cv_pct":31.5,"years":5},{"month":"Apr","mean_nsp":24825486,"index":0.91,"cv_pct":37.9,"years":5},{"month":"May","mean_nsp":26013772,"index":0.954,"cv_pct":29.4,"years":5},{"month":"Jun","mean_nsp":25986569,"index":0.953,"cv_pct":34.9,"years":5},{"month":"Jul","mean_nsp":28361225,"index":1.04,"cv_pct":29.8,"years":5},{"month":"Aug","mean_nsp":29953002,"index":1.098,"cv_pct":30.4,"years":5},{"month":"Sep","mean_nsp":30778485,"index":1.128,"cv_pct":29.0,"years":5},{"month":"Oct","mean_nsp":30842190,"index":1.131,"cv_pct":30.6,"years":5},{"month":"Nov","mean_nsp":30605921,"index":1.122,"cv_pct":29.4,"years":5},{"month":"Dec","mean_nsp":25291941,"index":0.927,"cv_pct":29.1,"years":4}],"region_monthly":[{"ym":"2022-01","nsp":15971964},{"ym":"2022-02","nsp":16359395},{"ym":"2022-03","nsp":17067145},{"ym":"2022-04","nsp":13615640},{"ym":"2022-05","nsp":16324278},{"ym":"2022-06","nsp":15208722},{"ym":"2022-07","nsp":18009256},{"ym":"2022-08","nsp":18464652},{"ym":"2022-09","nsp":18766354},{"ym":"2022-10","nsp":17824469},{"ym":"2022-11","nsp":17719139},{"ym":"2022-12","nsp":16451004},{"ym":"2023-01","nsp":16622093},{"ym":"2023-02","nsp":19295678},{"ym":"2023-03","nsp":19002288},{"ym":"2023-04","nsp":17708012},{"ym":"2023-05","nsp":19674260},{"ym":"2023-06","nsp":17319750},{"ym":"2023-07","nsp":20922291},{"ym":"2023-08","nsp":23745108},{"ym":"2023-09","nsp":25289212},{"ym":"2023-10","nsp":24958695},{"ym":"2023-11","nsp":24320164},{"ym":"2023-12","nsp":21495731},{"ym":"2024-01","nsp":20357098},{"ym":"2024-02","nsp":23081259},{"ym":"2024-03","nsp":24593849},{"ym":"2024-04","nsp":22864716},{"ym":"2024-05","nsp":25041452},{"ym":"2024-06","nsp":24687037},{"ym":"2024-07","nsp":26872573},{"ym":"2024-08","nsp":26516725},{"ym":"2024-09","nsp":28281744},{"ym":"2024-10","nsp":28762140},{"ym":"2024-11","nsp":30086747},{"ym":"2024-12","nsp":26893454},{"ym":"2025-01","nsp":27735806},{"ym":"2025-02","nsp":28289523},{"ym":"2025-03","nsp":31479686},{"ym":"2025-04","nsp":29610150},{"ym":"2025-05","nsp":31883537},{"ym":"2025-06","nsp":35149503},{"ym":"2025-07","nsp":36083444},{"ym":"2025-08","nsp":38393226},{"ym":"2025-09","nsp":37741055},{"ym":"2025-10","nsp":38513826},{"ym":"2025-11","nsp":38808729},{"ym":"2025-12","nsp":36327575},{"ym":"2026-01","nsp":35558605},{"ym":"2026-02","nsp":38338104},{"ym":"2026-03","nsp":39553547},{"ym":"2026-04","nsp":40328910},{"ym":"2026-05","nsp":37145335},{"ym":"2026-06","nsp":37567831},{"ym":"2026-07","nsp":39918561},{"ym":"2026-08","nsp":42645299},{"ym":"2026-09","nsp":43814060},{"ym":"2026-10","nsp":44151822},{"ym":"2026-11","nsp":42094826}],"annual":[{"year":2022,"nsp":201782018,"months":12,"complete":true},{"year":2023,"nsp":250353282,"months":12,"complete":true},{"year":2024,"nsp":308038794,"months":12,"complete":true},{"year":2025,"nsp":410016060,"months":12,"complete":true},{"year":2026,"nsp":441116900,"months":11,"complete":false}],"yoy":[{"year":2022,"jan_nov_nsp":185331014,"growth_pct":null},{"year":2023,"jan_nov_nsp":228857551,"growth_pct":23.5},{"year":2024,"jan_nov_nsp":281145340,"growth_pct":22.8},{"year":2025,"jan_nov_nsp":373688485,"growth_pct":32.9},{"year":2026,"jan_nov_nsp":441116900,"growth_pct":18.0}]};
+
+</script>
+<script>
+let D=window.BEACON_IOS; const L=100000;
+const fmtL=v=>v==null?'—':(v/L).toLocaleString('en-US',{maximumFractionDigits:1})+'<span class="u">L</span>';
+const fmtLp=v=>v==null?'—':(v/L).toLocaleString('en-US',{maximumFractionDigits:1})+' L';
+const pc=v=>v==null?'—':v.toFixed(1)+'%';
+const sgn=v=>v>0?'+':'';
+const stLabel={green:'On track · monthly',purple:'Quarterly target achieved',red:'At risk · monthly',neutral:'Monitoring'};
+const stClass={green:'s-green',purple:'s-purple',red:'s-red',neutral:'s-neutral'};
+
+// freshness (honest)
+function setFresh(justNow){
+  document.getElementById('fresh').innerHTML =
+    'Actuals: <b>'+(D.meta.last_actual_update||'—')+'</b><br>'+
+    (justNow?'<span class="st" style="color:var(--green)">● updated just now</span>'
+            :'<span class="st">● '+(D.meta.connection||'')+'</span>');
+}
+
+function surplusHtml(u){
+  if(u.surplus==null) return '';
+  const pos=u.surplus>=0;
+  return '<div class="d '+(pos?'up':'down')+'">'+(pos?'surplus ':'shortfall ')+fmtLp(Math.abs(u.surplus))+'</div>';
+}
+
+// ---------- Page 1: Region ----------
+function regionPage(){
+  const r=D.region, m=D.meta, q=r.quarterly;
+  const el=document.getElementById('pg-region');
+  el.innerHTML=
+   '<div class="pgtitle">'+m.region_label+' · '+m.month+'</div>'
+   + heroActual(r,m)
+   + miniGrid(r)
+   + todaySplitBox(r)
+   +'<div class="sec">Region trend · 2022–2026</div>'
+   +'<div class="m wide">'+sparkline(D.region_monthly||[])+'<div class="note">59 real months of net sales. Latest like-for-like growth '+(D.yoy&&D.yoy.slice(-1)[0]?('+'+D.yoy.slice(-1)[0].growth_pct+'% YoY'):'')+'.</div></div>'
+   +'<div class="swipehint">Swipe left for the 8 areas →</div>';
+}
+// ---- big box: ACTUAL sales as of latest capture (not forecast) ----
+function heroActual(u,m){
+  const ach=u.current_ach;
+  return '<div class="hero '+u.status+'">'
+    +'<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+      +'<span class="statuspill '+stClass[u.status]+'"><span class="led"></span>'+stLabel[u.status]+'</span>'
+      +'<span class="actual-tag">● ACTUAL</span>'
+    +'</div>'
+    +'<div class="cap">Actual sales · '+m.month+' · through day '+m.as_on_day+'</div>'
+    +'<div class="big num">'+fmtL(u.mtd)+'</div>'
+    +(u.today!=null?'<div class="todayline"><span class="todaydot"></span>Today <b class="num">+'+fmtLp(u.today)+'</b> <span style="color:var(--muted)">sold so far today</span></div>':'')
+    +'<div class="ach">'+pc(ach)+' <span style="color:var(--muted);font-weight:500">of monthly target achieved so far</span></div>'
+    +'<div class="sub">updated '+(m.last_actual_update||'—')+' · <span style="color:var(--amber)">'+m.connection+'</span></div>'
+  +'</div>';
+}
+// ---- mini-boxes in the required order ----
+function dailyBox(u){
+  if(u.today==null) return metric('Daily actual sales','—',null,'await','awaiting capture');
+  return '<div class="m"><div class="l">Daily actual sales <span class="actual-tag" style="padding:1px 6px;font-size:9px">TODAY</span></div>'
+    +'<div class="v num up">+'+fmtL(u.today)+'</div><div class="d" style="color:var(--muted)">reported · day '+D.meta.as_on_day+'</div></div>';
+}
+function targetBox(u){
+  return metric('Monthly target',fmtL(u.m_target),null,'');
+}
+function miniGrid(u){
+  return '<div class="mgrid">'
+    + sameDateBox(u)                                   // A. same-date vs last month
+    + remainingBox(u)                                  // B. remaining to target
+    + dailyBox(u)                                      // C. daily actual sales (today)
+    + targetBox(u)                                     // D. monthly target
+    + progMetric('Monthly achievement',u.current_ach,u.status,'current · actual')  // current %
+    + progMetric('Quarterly achievement',u.quarterly?u.quarterly.q_ach:null,(u.quarterly&&u.quarterly.q_ach>=100?'purple':u.status),'Q4 · actual')  // D.
+    + metricF('Expected month-end',fmtL(u.expected_month_end),'')                   // E. forecast
+    + metricF('Expected achievement',pc(u.expected_ach),'')                         // F. forecast
+  +'</div>';
+}
+function sameDateBox(u){
+  if(u.same_date_diff==null) return metric('vs last month','—',null,'await','awaiting daily capture');
+  const pos=u.same_date_diff>=0;
+  return '<div class="m"><div class="l">'+(pos?'Surplus':'Shortfall')+' vs last month</div>'
+    +'<div class="v num '+(pos?'up':'down')+'">'+(pos?'+':'−')+fmtLp(Math.abs(u.same_date_diff))+'</div>'
+    +'<div class="d '+(pos?'up':'down')+'">'+(pos?'+':'')+u.same_date_pct+'% · same date last month</div></div>';
+}
+function remainingBox(u){
+  if(u.m_target==null) return metric('Remaining to target','—',null,'');
+  if(u.target_met) return '<div class="m"><div class="l">Target status</div>'
+    +'<div class="v num up">✓ met</div><div class="d up">+'+fmtLp(u.over_amount)+' over target</div></div>';
+  return '<div class="m"><div class="l">Remaining to target</div>'
+    +'<div class="v num">'+fmtL(u.remaining_to_target)+'</div>'
+    +'<div class="d" style="color:var(--muted)">to reach '+fmtLp(u.m_target)+'</div></div>';
+}
+function metric(l,v,cls,extra,awaitTxt){
+  return '<div class="m '+(extra||'')+'"><div class="l">'+l+(extra==='await'?' <span class="await-tag">soon</span>':'')+'</div>'
+    +'<div class="v num '+(cls||'')+'">'+v+'</div>'+(awaitTxt?'<div class="d" style="color:var(--muted)">'+awaitTxt+'</div>':'')+'</div>';
+}
+// forecast-tagged box (visually distinct from actual)
+function metricF(l,v,cls){
+  return '<div class="m fcast"><div class="l">'+l+' <span class="fcast-tag">forecast</span></div>'
+    +'<div class="v num '+(cls||'')+'">'+v+'</div></div>';
+}
+function progMetric(l,ach,status,subtag){
+  const col=status==='purple'?'var(--purple)':status==='red'?'var(--red)':'var(--green)';
+  const w=Math.max(3,Math.min(100,ach||0));
+  return '<div class="m"><div class="l">'+l+(subtag?' <span class="mini-tag">'+subtag+'</span>':'')+'</div><div class="v num">'+pc(ach)+'</div>'
+    +'<div class="bar"><i style="width:'+w+'%;background:'+col+'"></i></div></div>';
+}
+// ---- big box: today's sales as a cash/credit stacked bar (Apple-colour) ----
+function todaySplitBox(u){
+  if(u.today==null || u.today<=0) return '';
+  const cash=u.today_cash||0, credit=u.today_credit||0, tot=cash+credit||1;
+  const cp=Math.round(cash/tot*100), rp=100-cp;
+  return '<div class="sec">Today\'s sales — cash & credit</div>'
+   +'<div class="splitbox">'
+     +'<div class="splittop"><div><div class="sl">Today total</div><div class="sv num">+'+fmtLp(u.today)+'</div></div>'
+       +'<div class="splitday">day '+D.meta.as_on_day+'</div></div>'
+     +'<div class="splitbar">'
+       + (cash>0?'<div class="seg cash" style="flex:'+cash+'">'+(cp>=14?'<span>'+cp+'%</span>':'')+'</div>':'')
+       + (credit>0?'<div class="seg credit" style="flex:'+credit+'">'+(rp>=14?'<span>'+rp+'%</span>':'')+'</div>':'')
+     +'</div>'
+     +'<div class="splitlegend">'
+       +'<div class="sl-item"><span class="sdot cash"></span><div class="slt"><div class="sll">Cash</div><div class="slv num">'+fmtLp(cash)+'</div></div></div>'
+       +'<div class="sl-item"><span class="sdot credit"></span><div class="slt"><div class="sll">Credit</div><div class="slv num">'+fmtLp(credit)+'</div></div></div>'
+     +'</div>'
+   +'</div>';
+}
+// ---- daily actual sales (Show-All): populated hourly by the collector ----
+function dailyCard(u,m){
+  const d=u.daily||[];
+  if(!d.length){
+    return '<div class="sec">Daily actual sales</div>'
+     +'<div class="m wide await"><div class="l">Per-day sales <span class="await-tag">awaiting capture</span></div>'
+     +'<div class="note" style="margin-top:6px">The portal reports a cumulative month-to-date figure, not per-day sales. '
+     +'Each day = that day\'s cumulative − the previous day\'s. This fills in automatically once the hourly collector has run on consecutive days '
+     +'(derived values are flagged; a repeated cumulative is never counted as new sales). Latest capture: <b>'+fmtLp(u.mtd)+'</b> through day '+m.as_on_day+'.</div></div>';
+  }
+  // render daily bars + list when available
+  const vals=d.map(x=>x.sales), mx=Math.max(...vals,1), W=320,H=70,n=d.length,gap=W/n,bw=gap*0.6;
+  let bars='';
+  d.forEach((x,i)=>{const h=Math.max(2,(x.sales/mx)*(H-18)); const col=x.derived?'#8e8e93':'#bf5af2';
+    bars+='<rect x="'+(i*gap+(gap-bw)/2)+'" y="'+(H-14-h)+'" width="'+bw+'" height="'+h+'" rx="2" fill="'+col+'"/>';});
+  const rows=d.slice(-7).reverse().map(x=>'<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--hair)">'
+    +'<span>'+x.date+(x.derived?' <span class="mini-tag">derived</span>':'')+(x.flag?' <span class="await-tag">review</span>':'')+'</span>'
+    +'<b class="num">'+fmtLp(x.sales)+'</b></div>').join('');
+  return '<div class="sec">Daily actual sales</div>'
+    +'<div class="m wide"><svg class="spark" style="height:72px" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+bars+'</svg>'
+    +'<div style="margin-top:8px">'+rows+'</div>'
+    +'<div class="legend"><span><i style="background:#bf5af2"></i>reported</span><span><i style="background:#8e8e93"></i>derived from cumulative</span></div></div>';
+}
+
+// ---------- Page 2: Areas ----------
+function areasPage(){
+  const el=document.getElementById('pg-areas');
+  const cards=D.areas.map((a,i)=>unitCard(a,'area',i)).join('');
+  el.innerHTML='<div class="pgtitle">Areas · '+D.areas.length+' · tap to open</div>'
+    +legend()
+    +'<div class="cards">'+cards+'</div>';
+}
+function legend(){
+  return '<div class="legend"><span><i style="background:var(--green)"></i>On track</span>'
+    +'<span><i style="background:var(--purple)"></i>Quarterly met</span>'
+    +'<span><i style="background:var(--red)"></i>At risk</span></div>';
+}
+function unitCard(u,kind,i){
+  const q=u.quarterly;
+  const qt=q&&q.q_ach!=null?(q.q_ach>=100?'purple':(q.q_ach>=90?'green':'red')):'neutral';
+  const vs=u.same_date_pct;
+  return '<div class="uc '+u.status+'" onclick="openDetail(\''+kind+'\','+i+')">'
+    +'<span class="qtag '+qt+'">Q4 '+(q&&q.q_ach!=null?q.q_ach+'%':'n/a')+'</span>'
+    +'<div class="hd"><div class="nm">'+u.name+'</div></div>'
+    +'<div class="row">'
+      +cell('MTD actual',fmtLp(u.mtd))
+      +cell('Now %',pc(u.current_ach))
+      +cell('Exp. end',fmtLp(u.expected_month_end)+' <span class="fcast-tag">F</span>')
+      +cell('vs last mo',(vs!=null?(vs>=0?'+':'')+vs+'%':'—'),vs>=0?'up':'down')
+    +'</div>'
+    +'<span class="chevron" style="position:absolute;right:14px;bottom:13px">›</span>'
+    +'</div>';
+}
+function cell(l,v,cls){return '<div class="cell"><div class="cl">'+l+'</div><div class="cv num '+(cls||'')+'">'+v+'</div></div>';}
+
+// ---------- Detail sheet (Area / Territory) ----------
+let sheetStack=[];
+function openDetail(kind,i){
+  let u, body, title;
+  if(kind==='area'){ u=D.areas[i]; title=u.name; body=areaDetail(u); }
+  else { u=D.territories[i]; title=u.name; body=terrDetail(u); }
+  document.getElementById('sheet-ttl').textContent=title;
+  document.getElementById('sheet').innerHTML=body;
+  document.getElementById('sheet').scrollTop=0;
+  document.getElementById('sheet').classList.add('on');
+  document.getElementById('sheetbar').classList.add('on');
+  sheetStack.push(kind);
+}
+function closeSheet(){
+  document.getElementById('sheet').classList.remove('on');
+  document.getElementById('sheetbar').classList.remove('on');
+  sheetStack.pop();
+}
+function detHeader(u){
+  return '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">'
+   +'<span class="statuspill '+stClass[u.status]+'"><span class="led"></span>'+stLabel[u.status]+'</span>'
+   +'<span class="actual-tag">● ACTUAL</span></div>'
+   +'<div class="dh" style="margin-top:14px">Actual sales · through day '+D.meta.as_on_day+'</div>'
+   +'<div class="dbig num">'+fmtL(u.mtd)+'</div>'
+   +(u.today!=null?'<div class="todayline"><span class="todaydot"></span>Today <b class="num">+'+fmtLp(u.today)+'</b> <span style="color:var(--muted)">so far</span></div>':'')
+   +'<div class="ach" style="font-size:14px;font-weight:600">'+pc(u.current_ach)+' <span style="color:var(--muted);font-weight:500">of monthly target so far</span></div>';
+}
+function detGrid(u){
+  return '<div class="mgrid">'
+    + sameDateBox(u)
+    + remainingBox(u)
+    + dailyBox(u)
+    + targetBox(u)
+    + progMetric('Monthly achievement',u.current_ach,u.status,'current · actual')
+    + progMetric('Quarterly achievement',u.quarterly?u.quarterly.q_ach:null,(u.quarterly&&u.quarterly.q_ach>=100?'purple':u.status),'Q4 · actual')
+    + metricF('Expected month-end',fmtL(u.expected_month_end),'')
+    + metricF('Expected achievement',pc(u.expected_ach),'')
+  +'</div>';
+}
+function areaDetail(a){
+  const terr=D.territories.map((t,i)=>[t,i]).filter(([t])=>t.area===a.name);
+  const tcards=terr.map(([t,i])=>unitCard(t,'territory',i)).join('') || '<div class="note">No matched territories for this area.</div>';
+  return detHeader(a)+detGrid(a)
+    +'<div class="sec">Territories · '+terr.length+'</div>'+legend()
+    +'<div class="cards" style="margin-top:10px">'+tcards+'</div>';
+}
+function terrDetail(t){
+  const blend=t.history_matched? ('Projection blends this month\'s pace with its own history (same month last year × trend ×'+(t.yoy_factor||'—')+').')
+    : 'Projection uses pace only — no historical match for this unit (renamed/new).';
+  return detHeader(t)+detGrid(t)
+    +'<div class="sec">Seasonal context · region</div>'
+    +'<div class="m wide">'+seasonBars(D.seasonality||[])
+      +'<div class="note">Region seasonal index (1.0 = average month). '+blend+' Within-month daily pacing awaits daily capture.</div></div>';
+}
+
+// ---------- inline SVG viz (no external libs → works offline) ----------
+function sparkline(series){
+  if(!series.length) return '';
+  const vals=series.map(p=>p.nsp); const n=vals.length;
+  const mn=Math.min(...vals),mx=Math.max(...vals),W=320,H=56,pad=3;
+  const x=i=>pad+i*(W-2*pad)/(n-1), y=v=>H-pad-(v-mn)/(mx-mn||1)*(H-2*pad);
+  let d='M'+x(0)+' '+y(vals[0]); for(let i=1;i<n;i++) d+=' L'+x(i)+' '+y(vals[i]);
+  const area=d+' L'+x(n-1)+' '+H+' L'+x(0)+' '+H+' Z';
+  return '<svg class="spark" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'
+    +'<defs><linearGradient id="sg" x1="0" x2="0" y1="0" y2="1">'
+    +'<stop offset="0" stop-color="rgba(191,90,242,.35)"/><stop offset="1" stop-color="rgba(191,90,242,0)"/></linearGradient></defs>'
+    +'<path d="'+area+'" fill="url(#sg)"/>'
+    +'<path d="'+d+'" fill="none" stroke="#bf5af2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+}
+function seasonBars(idx){
+  if(!idx.length) return '';
+  const W=320,H=70,n=idx.length,bw=W/n*0.66,gap=W/n;
+  const mx=Math.max(...idx.map(x=>x.index));
+  let bars='';
+  idx.forEach((x,i)=>{
+    const h=(x.index/mx)*(H-20), col=x.index>=1?'#30d158':'#636366';
+    bars+='<rect x="'+(i*gap+ (gap-bw)/2)+'" y="'+(H-14-h)+'" width="'+bw+'" height="'+h+'" rx="2.5" fill="'+col+'"/>'
+       +'<text x="'+(i*gap+gap/2)+'" y="'+(H-3)+'" fill="#8e8e93" font-size="8" text-anchor="middle">'+x.month[0]+'</text>';
+  });
+  return '<svg class="spark" style="height:72px" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none">'+bars+'</svg>';
+}
+
+// ---- refresh: calls the local backend to log in + scrape + rebuild, then reloads ----
+function toast(msg,err){
+  const t=document.getElementById('toast'); t.textContent=msg;
+  t.className='toast show'+(err?' err':''); clearTimeout(t._h);
+  t._h=setTimeout(()=>t.className='toast', err?7000:4000);
+}
+const NO_BACKEND='No collector here to refresh from. This shared page can’t log in to Beacon itself — open the app from your computer’s local server (see README), where the ↻ button logs in and updates for you.';
+// Pages/shared mode: reload the latest data file the hourly cloud collector committed.
+async function reloadData(){
+  const btn=document.getElementById('refreshbtn');
+  try{
+    const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok) throw 0;
+    const j=await r.json(); if(!j||!j.region) throw 0;
+    D=j; regionPage(); areasPage(); setFresh();
+    toast('Loaded latest — '+(D.meta.last_actual_update||'')+(D.meta.backend_connected?'':' (auto-updates hourly)'));
+  }catch(e){ toast(NO_BACKEND,true); }
+  finally{ if(btn) btn.classList.remove('spin'); }
+}
+async function refresh(){
+  const btn=document.getElementById('refreshbtn'); if(btn.classList.contains('spin'))return;
+  btn.classList.add('spin'); toast('Logging in & updating…');
+  try{
+    let r;
+    try{ r=await fetch('/api/collect',{method:'POST'}); }
+    catch(e){ return reloadData(); }                     // no live backend → reload the hourly-collected file
+    let body=null; try{ body=await r.json(); }catch(e){}
+    // a real backend answers with {ok:...}; anything else (404/405/HTML) means no live collector → reload file
+    if(!body || typeof body.ok==='undefined'){ return reloadData(); }
+    if(body.ok===false){                                 // backend ran but login/scrape failed — report honestly
+      return toast('Couldn’t update: '+(body.failed_step?('login/scrape failed at “'+body.failed_step+'”. '):'')+(body.hint||''),true);
+    }
+    D=await fetch('/api/iphone').then(x=>x.json());      // success → load the fresh data
+    regionPage(); areasPage();
+    document.getElementById('fresh').innerHTML='Actuals: <b>'+(D.meta.last_actual_update||'—')+'</b><br><span class="st" style="color:var(--green)">● updated just now</span>';
+    toast('Updated — today '+fmtLp(D.region.today||0)+' · MTD '+fmtLp(D.region.mtd));
+  }catch(err){ toast(NO_BACKEND,true); }
+  finally{ btn.classList.remove('spin'); }
+}
+// ---------- pager dots ----------
+const pager=document.getElementById('pager'), dots=[...document.getElementById('dots').children];
+pager.addEventListener('scroll',()=>{const i=Math.round(pager.scrollLeft/pager.clientWidth);
+  dots.forEach((d,k)=>d.classList.toggle('on',k===i));},{passive:true});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetStack.length)closeSheet();});
+
+// On load: pull the latest data file (updated hourly by the cloud collector); fall back to embedded.
+async function init(){
+  try{
+    const r=await fetch('./iphone_data.json?t='+Date.now(),{cache:'no-store'});
+    if(r.ok){ const j=await r.json(); if(j&&j.region) D=j; }
+  }catch(e){}
+  setFresh(); regionPage(); areasPage();
+}
+init();
+</script>
+</body>
+</html>

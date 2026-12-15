@@ -1,0 +1,5 @@
+backend/.browser_profile/
+backend/state.json
+backend/scheduler.log
+__pycache__/
+*.pyc

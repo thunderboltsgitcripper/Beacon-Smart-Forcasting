@@ -1,0 +1,52 @@
+name: Beacon hourly collect
+
+on:
+  schedule:
+    - cron: '35 * * * *'      # every hour at :35 UTC (GitHub cron is UTC and best-effort; may drift a few min)
+  workflow_dispatch:           # lets you run it manually from the Actions tab
+
+permissions:
+  contents: write              # allow committing the refreshed data
+
+concurrency:
+  group: beacon-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright + Chromium
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Log in to Beacon, scrape, recompute, rebuild
+        env:
+          BEACON_USER: ${{ secrets.BEACON_USER }}
+          BEACON_PASS: ${{ secrets.BEACON_PASS }}
+        run: |
+          cd backend
+          python capture_portal.py
+          python apply_dashboard_capture.py
+          python recompute_forecasts.py
+          python build_iphone_data.py
+          cp ../app/iphone_data.json ../docs/iphone_data.json
+
+      - name: Commit refreshed data
+        run: |
+          git config user.name  "beacon-bot"
+          git config user.email "beacon-bot@users.noreply.github.com"
+          git add app/data.js app/iphone_data.json app/iphone_data.js docs/iphone_data.json data/dashboard_capture.json backend/beacon.db 2>/dev/null || true
+          if git diff --cached --quiet; then
+            echo "no changes this run"
+          else
+            git commit -m "hourly collect $(date -u +%FT%TZ)"
+            git push
+          fi
