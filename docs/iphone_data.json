@@ -5,22 +5,17 @@
   "as_on_day": 15,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-<<<<<<< Updated upstream
   "last_actual_update": "2026-12-15T20:36:53+06:00",
-=======
-  "last_actual_update": "2026-12-15T13:07:00+06:00",
->>>>>>> Stashed changes
   "last_forecast_calc": "2026-12-15",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
-  "connection": "manual capture \u00b7 hourly collector not yet running",
+  "connection": "auto-collected hourly \u00b7 GitHub Actions",
   "next_refresh": "when the hourly collector runs on an always-on host (see README_AUTONOMOUS.md)",
   "daily_data": "not exposed by portal \u2014 today/per-day fields await daily capture"
  },
  "region": {
   "name": "Beacon Pharma \u2014 B.BARIA",
   "code": "R0028",
-<<<<<<< Updated upstream
   "mtd": 26850152,
   "current_ach": 69.2,
   "lm_ason": 28404547,
@@ -33,25 +28,10 @@
   "expected_ach": 105.1,
   "lo": 39250972,
   "hi": 42342250,
-=======
-  "mtd": 25918046,
-  "current_ach": 66.8,
-  "lm_ason": 28404547,
-  "same_date_diff": -2486501,
-  "same_date_pct": -8.8,
-  "remaining_to_target": 12905954,
-  "target_met": false,
-  "over_amount": 0,
-  "expected_month_end": 39864506,
-  "expected_ach": 102.7,
-  "lo": 37628189,
-  "hi": 42100823,
->>>>>>> Stashed changes
   "history_matched": true,
   "yoy_factor": 1.1804,
   "m_target": 38824000,
   "quarterly": {
-<<<<<<< Updated upstream
    "q_actual": 113096800,
    "q_target": 125873000,
    "q_ach": 89.8
@@ -64,20 +44,6 @@
    {
     "date": "2026-12-15",
     "sales": 1064827,
-=======
-   "q_actual": 112164694,
-   "q_target": 125873000,
-   "q_ach": 89.1
-  },
-  "status": "green",
-  "today": 132722,
-  "today_cash": 119652,
-  "today_credit": 13070,
-  "daily": [
-   {
-    "date": "2026-12-15",
-    "sales": 132722,
->>>>>>> Stashed changes
     "derived": false,
     "flag": false
    }
@@ -192,7 +158,6 @@
   {
    "name": "Madhabpur",
    "code": "A0188",
-<<<<<<< Updated upstream
    "mtd": 2306045,
    "current_ach": 53.8,
    "lm_ason": 2811876,
@@ -205,25 +170,10 @@
    "expected_ach": 74.9,
    "lo": 3026756,
    "hi": 3403636,
-=======
-   "mtd": 2130513,
-   "current_ach": 49.7,
-   "lm_ason": 2811876,
-   "same_date_diff": -681363,
-   "same_date_pct": -24.2,
-   "remaining_to_target": 2159487,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 3039665,
-   "expected_ach": 70.9,
-   "lo": 2732590,
-   "hi": 3346739,
->>>>>>> Stashed changes
    "history_matched": true,
    "yoy_factor": 1.0496,
    "m_target": 4290000,
    "quarterly": {
-<<<<<<< Updated upstream
     "q_actual": 9936420,
     "q_target": 13920000,
     "q_ach": 71.4
@@ -241,23 +191,10 @@
     }
    ],
    "daily_available": true
-=======
-    "q_actual": 9760888,
-    "q_target": 13920000,
-    "q_ach": 70.1
-   },
-   "status": "red",
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   },
   {
    "name": "B. Baria-B",
    "code": "A0196",
-<<<<<<< Updated upstream
    "mtd": 4194554,
    "current_ach": 70.5,
    "lm_ason": 4523382,
@@ -270,34 +207,15 @@
    "expected_ach": 113.1,
    "lo": 6208915,
    "hi": 7247549,
-=======
-   "mtd": 4176135,
-   "current_ach": 70.2,
-   "lm_ason": 4523382,
-   "same_date_diff": -347247,
-   "same_date_pct": -7.7,
-   "remaining_to_target": 1774865,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 6709813,
-   "expected_ach": 112.8,
-   "lo": 6176503,
-   "hi": 7243123,
->>>>>>> Stashed changes
    "history_matched": true,
    "yoy_factor": 1.2447,
    "m_target": 5951000,
    "quarterly": {
-<<<<<<< Updated upstream
     "q_actual": 18126281,
-=======
-    "q_actual": 18107862,
->>>>>>> Stashed changes
     "q_target": 19353000,
     "q_ach": 93.7
    },
    "status": "green",
-<<<<<<< Updated upstream
    "today": 93696,
    "today_cash": 83890,
    "today_credit": 9806,
@@ -305,15 +223,6 @@
     {
      "date": "2026-12-15",
      "sales": 93696,
-=======
-   "today": 75277,
-   "today_cash": 68081,
-   "today_credit": 7196,
-   "daily": [
-    {
-     "date": "2026-12-15",
-     "sales": 75277,
->>>>>>> Stashed changes
      "derived": false,
      "flag": false
     }
@@ -353,7 +262,6 @@
   {
    "name": "Bancharampur",
    "code": "A0233",
-<<<<<<< Updated upstream
    "mtd": 2372228,
    "current_ach": 61.3,
    "lm_ason": 2666008,
@@ -366,25 +274,10 @@
    "expected_ach": 81.2,
    "lo": 2936063,
    "hi": 3347943,
-=======
-   "mtd": 2171104,
-   "current_ach": 56.1,
-   "lm_ason": 2666008,
-   "same_date_diff": -494904,
-   "same_date_pct": -18.6,
-   "remaining_to_target": 1698896,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 2940880,
-   "expected_ach": 76.0,
-   "lo": 2605629,
-   "hi": 3276132,
->>>>>>> Stashed changes
    "history_matched": true,
    "yoy_factor": 1.0462,
    "m_target": 3870000,
    "quarterly": {
-<<<<<<< Updated upstream
     "q_actual": 9576690,
     "q_target": 12510000,
     "q_ach": 76.6
@@ -402,23 +295,10 @@
     }
    ],
    "daily_available": true
-=======
-    "q_actual": 9375566,
-    "q_target": 12510000,
-    "q_ach": 74.9
-   },
-   "status": "red",
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   },
   {
    "name": "Nasirnagor",
    "code": "A0271",
-<<<<<<< Updated upstream
    "mtd": 3965654,
    "current_ach": 92.4,
    "lm_ason": 4233228,
@@ -431,34 +311,15 @@
    "expected_ach": 119.0,
    "lo": 4756373,
    "hi": 5455892,
-=======
-   "mtd": 3670027,
-   "current_ach": 85.5,
-   "lm_ason": 4233228,
-   "same_date_diff": -563201,
-   "same_date_pct": -13.3,
-   "remaining_to_target": 619973,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 4810505,
-   "expected_ach": 112.1,
-   "lo": 4275672,
-   "hi": 5345339,
->>>>>>> Stashed changes
    "history_matched": true,
    "yoy_factor": 1.3008,
    "m_target": 4290000,
    "quarterly": {
-<<<<<<< Updated upstream
     "q_actual": 15211983,
-=======
-    "q_actual": 14916356,
->>>>>>> Stashed changes
     "q_target": 13920000,
     "q_ach": 109.3
    },
    "status": "purple",
-<<<<<<< Updated upstream
    "today": 295628,
    "today_cash": 295628,
    "today_credit": 0,
@@ -471,13 +332,6 @@
     }
    ],
    "daily_available": true
-=======
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   }
  ],
  "territories": [
@@ -913,34 +767,34 @@
    "name": "B.Baria-8",
    "code": "T1156",
    "area": "B. Baria-B",
-   "mtd": 356600,
-   "current_ach": 54.0,
+   "mtd": 356767,
+   "current_ach": 54.1,
    "lm_ason": 321373,
-   "same_date_diff": 35227,
+   "same_date_diff": 35394,
    "same_date_pct": 11.0,
-   "remaining_to_target": 303400,
+   "remaining_to_target": 303233,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 710345,
-   "expected_ach": 107.6,
-   "lo": 677900,
-   "hi": 742790,
+   "expected_month_end": 710512,
+   "expected_ach": 107.7,
+   "lo": 677893,
+   "hi": 743132,
    "history_matched": true,
    "yoy_factor": 1.2174,
    "m_target": 660000,
    "quarterly": {
-    "q_actual": 1715032,
+    "q_actual": 1715199,
     "q_target": 2130000,
     "q_ach": 80.5
    },
    "status": "green",
-   "today": 14341,
-   "today_cash": 14341,
+   "today": 14509,
+   "today_cash": 14509,
    "today_credit": 0,
    "daily": [
     {
      "date": "2026-12-15",
-     "sales": 14341,
+     "sales": 14509,
      "derived": false,
      "flag": false
     }
@@ -1172,65 +1026,72 @@
    "name": "B.BARIA MEDICAL COLLEGE",
    "code": "T1725",
    "area": "B. Baria-B",
-   "mtd": 289768,
-   "current_ach": 49.1,
+   "mtd": 292829,
+   "current_ach": 49.6,
    "lm_ason": 334494,
-   "same_date_diff": -44726,
-   "same_date_pct": -13.4,
-   "remaining_to_target": 300232,
+   "same_date_diff": -41665,
+   "same_date_pct": -12.5,
+   "remaining_to_target": 297171,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 624853,
-   "expected_ach": 105.9,
-   "lo": 571932,
-   "hi": 677775,
+   "expected_month_end": 627915,
+   "expected_ach": 106.4,
+   "lo": 578017,
+   "hi": 677812,
    "history_matched": true,
    "yoy_factor": null,
    "m_target": 590000,
    "quarterly": {
-    "q_actual": 1634906,
+    "q_actual": 1637967,
     "q_target": 1920000,
-    "q_ach": 85.2
+    "q_ach": 85.3
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
+   "today": 3061,
+   "today_cash": 3061,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-15",
+     "sales": 3061,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.BARIA-12",
    "code": "T1772",
    "area": "B. Baria-B",
-   "mtd": 225184,
-   "current_ach": 60.9,
+   "mtd": 227794,
+   "current_ach": 61.6,
    "lm_ason": 225859,
-   "same_date_diff": -675,
-   "same_date_pct": -0.3,
-   "remaining_to_target": 144816,
+   "same_date_diff": 1935,
+   "same_date_pct": 0.9,
+   "remaining_to_target": 142206,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 324783,
-   "expected_ach": 87.8,
-   "lo": 313744,
-   "hi": 335822,
+   "expected_month_end": 327393,
+   "expected_ach": 88.5,
+   "lo": 314431,
+   "hi": 340356,
    "history_matched": true,
    "yoy_factor": 1.2271,
    "m_target": 370000,
    "quarterly": {
-    "q_actual": 865166,
+    "q_actual": 867776,
     "q_target": 1320000,
-    "q_ach": 65.5
+    "q_ach": 65.7
    },
    "status": "red",
-   "today": 535,
+   "today": 3145,
    "today_cash": 535,
-   "today_credit": 0,
+   "today_credit": 2610,
    "daily": [
     {
      "date": "2026-12-15",
-     "sales": 535,
+     "sales": 3145,
      "derived": false,
      "flag": false
     }
@@ -1241,7 +1102,6 @@
    "name": "Bancharampur-3",
    "code": "T1164",
    "area": "Bancharampur",
-<<<<<<< Updated upstream
    "mtd": 434659,
    "current_ach": 70.7,
    "lm_ason": 430536,
@@ -1254,25 +1114,10 @@
    "expected_ach": 92.1,
    "lo": 533456,
    "hi": 599073,
-=======
-   "mtd": 370457,
-   "current_ach": 60.2,
-   "lm_ason": 430536,
-   "same_date_diff": -60079,
-   "same_date_pct": -14.0,
-   "remaining_to_target": 244543,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 502062,
-   "expected_ach": 81.6,
-   "lo": 428465,
-   "hi": 575659,
->>>>>>> Stashed changes
    "history_matched": true,
    "yoy_factor": 1.0875,
    "m_target": 615000,
    "quarterly": {
-<<<<<<< Updated upstream
     "q_actual": 1603928,
     "q_target": 1995000,
     "q_ach": 80.4
@@ -1290,18 +1135,6 @@
     }
    ],
    "daily_available": true
-=======
-    "q_actual": 1539726,
-    "q_target": 1995000,
-    "q_ach": 77.2
-   },
-   "status": "red",
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   },
   {
    "name": "Salimganj-1",
@@ -2000,7 +1833,6 @@
    "name": "SHEYESTAGONJ",
    "code": "T0802",
    "area": "Madhabpur",
-<<<<<<< Updated upstream
    "mtd": 318779,
    "current_ach": 47.9,
    "lm_ason": 361121,
@@ -2013,26 +1845,11 @@
    "expected_ach": 77.9,
    "lo": 502607,
    "hi": 533697,
-=======
-   "mtd": 279352,
-   "current_ach": 42.0,
-   "lm_ason": 361121,
-   "same_date_diff": -81769,
-   "same_date_pct": -22.6,
-   "remaining_to_target": 385648,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 454066,
-   "expected_ach": 68.3,
-   "lo": 440444,
-   "hi": 467688,
->>>>>>> Stashed changes
    "history_matched": false,
    "yoy_factor": null,
    "m_target": 665000,
    "quarterly": null,
    "status": "red",
-<<<<<<< Updated upstream
    "today": 39427,
    "today_cash": 38128,
    "today_credit": 1299,
@@ -2045,13 +1862,6 @@
     }
    ],
    "daily_available": true
-=======
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   },
   {
    "name": "Madhabpur-1",
@@ -2586,7 +2396,6 @@
    "name": "NASIRNAGOR-3",
    "code": "T1838",
    "area": "Nasirnagor",
-<<<<<<< Updated upstream
    "mtd": 408556,
    "current_ach": 80.1,
    "lm_ason": 534149,
@@ -2599,26 +2408,11 @@
    "expected_ach": 93.7,
    "lo": 463287,
    "hi": 491943,
-=======
-   "mtd": 375480,
-   "current_ach": 73.6,
-   "lm_ason": 534149,
-   "same_date_diff": -158669,
-   "same_date_pct": -29.7,
-   "remaining_to_target": 134520,
-   "target_met": false,
-   "over_amount": 0,
-   "expected_month_end": 438948,
-   "expected_ach": 86.1,
-   "lo": 425780,
-   "hi": 452116,
->>>>>>> Stashed changes
    "history_matched": false,
    "yoy_factor": null,
    "m_target": 510000,
    "quarterly": null,
    "status": "red",
-<<<<<<< Updated upstream
    "today": 33076,
    "today_cash": 33076,
    "today_credit": 0,
@@ -2631,13 +2425,6 @@
     }
    ],
    "daily_available": true
-=======
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
->>>>>>> Stashed changes
   },
   {
    "name": "Nasirnagor-2",
