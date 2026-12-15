@@ -103,7 +103,8 @@ out={"meta":{
        "last_forecast_calc":datetime.date.today().isoformat(),# when the blend was recomputed
        "source":M.get("source"),
        "backend_connected":False,
-       "connection":"manual capture · hourly collector not yet running",
+       "connection":("auto-collected hourly · GitHub Actions" if os.environ.get("GITHUB_ACTIONS")=="true"
+                     else "manual capture · hourly collector not yet running"),
        "next_refresh":"when the hourly collector runs on an always-on host (see README_AUTONOMOUS.md)",
        "daily_data":"not exposed by portal — today/per-day fields await daily capture"},
      "region":region,"areas":areas,"territories":territories,
