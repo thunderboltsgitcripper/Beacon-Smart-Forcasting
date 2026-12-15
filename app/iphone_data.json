@@ -5,11 +5,11 @@
   "as_on_day": 15,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2026-12-15T18:08:05+06:00",
+  "last_actual_update": "2026-12-15T18:15:07+06:00",
   "last_forecast_calc": "2026-12-15",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
-  "connection": "manual capture \u00b7 hourly collector not yet running",
+  "connection": "auto-collected hourly \u00b7 GitHub Actions",
   "next_refresh": "when the hourly collector runs on an always-on host (see README_AUTONOMOUS.md)",
   "daily_data": "not exposed by portal \u2014 today/per-day fields await daily capture"
  },
