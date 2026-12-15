@@ -2,7 +2,10 @@ name: Beacon hourly collect
 
 on:
   schedule:
-    - cron: '35 * * * *'      # every hour at :35 UTC (GitHub cron is UTC and best-effort; may drift a few min)
+    # GitHub's scheduler is best-effort: slots get delayed or skipped under load.
+    # Two slots per hour so a missed one is picked up within ~30 min.
+    - cron: '35 * * * *'
+    - cron: '5 * * * *'
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
@@ -33,7 +36,7 @@ jobs:
           BEACON_PASS: ${{ secrets.BEACON_PASS }}
         run: |
           cd backend
-          python capture_portal.py
+          python capture_portal.py || { echo "first attempt failed - retrying once in 20s"; sleep 20; python capture_portal.py; }
           python apply_dashboard_capture.py
           python recompute_forecasts.py
           python build_iphone_data.py
