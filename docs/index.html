@@ -190,8 +190,8 @@ window.BEACON_IOS={"meta":{"region_label":"REGION \u2014 BEACON PHARMA","month":
 </script>
 <script>
 let D=window.BEACON_IOS; const L=100000;
-const fmtL=v=>v==null?'—':(v/L).toLocaleString('en-US',{maximumFractionDigits:2})+'<span class="u">L</span>';
-const fmtLp=v=>v==null?'—':(v/L).toLocaleString('en-US',{maximumFractionDigits:2})+' L';
+const fmtL=v=>v==null?'—':(v/L).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+'<span class="u">L</span>';
+const fmtLp=v=>v==null?'—':(v/L).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' L';
 const pc=v=>v==null?'—':v.toFixed(1)+'%';
 const sgn=v=>v>0?'+':'';
 const stLabel={green:'On track · monthly',purple:'Quarterly target achieved',red:'At risk · monthly',neutral:'Monitoring'};
