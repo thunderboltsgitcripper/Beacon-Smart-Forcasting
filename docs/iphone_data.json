@@ -2,10 +2,10 @@
  "meta": {
   "region_label": "REGION \u2014 BEACON PHARMA",
   "month": "December 2026",
-  "as_on_day": 16,
+  "as_on_day": 17,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2026-12-16T23:46:53+06:00",
+  "last_actual_update": "2026-12-17T00:01:19+06:00",
   "last_forecast_calc": "2026-12-16",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
