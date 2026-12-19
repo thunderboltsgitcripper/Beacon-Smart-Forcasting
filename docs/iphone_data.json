@@ -5,7 +5,7 @@
   "as_on_day": 19,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2026-12-19T10:31:21+06:00",
+  "last_actual_update": "2026-12-19T10:46:52+06:00",
   "last_forecast_calc": "2026-12-19",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
@@ -16,32 +16,39 @@
  "region": {
   "name": "Beacon Pharma \u2014 B.BARIA",
   "code": "R0028",
-  "mtd": 29116399,
+  "mtd": 29132186,
   "current_ach": 75.0,
   "lm_ason": 32130270,
-  "same_date_diff": -3013871,
-  "same_date_pct": -9.4,
-  "remaining_to_target": 9707601,
+  "same_date_diff": -2998084,
+  "same_date_pct": -9.3,
+  "remaining_to_target": 9691814,
   "target_met": false,
   "over_amount": 0,
-  "expected_month_end": 39267418,
-  "expected_ach": 101.1,
-  "lo": 36899285,
-  "hi": 41635550,
+  "expected_month_end": 39283205,
+  "expected_ach": 101.2,
+  "lo": 36925414,
+  "hi": 41640996,
   "history_matched": true,
   "yoy_factor": 1.1804,
   "m_target": 38824000,
   "quarterly": {
-   "q_actual": 115363047,
+   "q_actual": 115378834,
    "q_target": 125873000,
    "q_ach": 91.7
   },
   "status": "green",
-  "today": 0,
-  "today_cash": 0,
+  "today": 15787,
+  "today_cash": 15787,
   "today_credit": 0,
-  "daily": [],
-  "daily_available": false
+  "daily": [
+   {
+    "date": "2026-12-19",
+    "sales": 15787,
+    "derived": false,
+    "flag": false
+   }
+  ],
+  "daily_available": true
  },
  "areas": [
   {
@@ -77,32 +84,39 @@
   {
    "name": "B. Baria-A",
    "code": "A0076",
-   "mtd": 4186740,
-   "current_ach": 69.6,
+   "mtd": 4202527,
+   "current_ach": 69.9,
    "lm_ason": 4833095,
-   "same_date_diff": -646355,
-   "same_date_pct": -13.4,
-   "remaining_to_target": 1828260,
+   "same_date_diff": -630568,
+   "same_date_pct": -13.0,
+   "remaining_to_target": 1812473,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 6152421,
-   "expected_ach": 102.3,
-   "lo": 5784516,
-   "hi": 6520326,
+   "expected_month_end": 6168208,
+   "expected_ach": 102.5,
+   "lo": 5811495,
+   "hi": 6524922,
    "history_matched": true,
    "yoy_factor": 1.1998,
    "m_target": 6015000,
    "quarterly": {
-    "q_actual": 17876873,
+    "q_actual": 17892660,
     "q_target": 19545000,
     "q_ach": 91.5
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
+   "today": 15787,
+   "today_cash": 15787,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-19",
+     "sales": 15787,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "Nabinagar",
@@ -321,32 +335,39 @@
    "name": "B.Baria-3",
    "code": "T0347",
    "area": "B. Baria-A",
-   "mtd": 477442,
-   "current_ach": 71.3,
+   "mtd": 481277,
+   "current_ach": 71.8,
    "lm_ason": 621020,
-   "same_date_diff": -143578,
-   "same_date_pct": -23.1,
-   "remaining_to_target": 192558,
+   "same_date_diff": -139743,
+   "same_date_pct": -22.5,
+   "remaining_to_target": 188723,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 604498,
-   "expected_ach": 90.2,
-   "lo": 535143,
-   "hi": 673854,
+   "expected_month_end": 608205,
+   "expected_ach": 90.8,
+   "lo": 541165,
+   "hi": 675244,
    "history_matched": true,
    "yoy_factor": 1.1244,
    "m_target": 670000,
    "quarterly": {
-    "q_actual": 1975918,
+    "q_actual": 1979753,
     "q_target": 2160000,
-    "q_ach": 91.5
+    "q_ach": 91.7
    },
    "status": "red",
-   "today": 0,
-   "today_cash": 0,
+   "today": 3835,
+   "today_cash": 3835,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-19",
+     "sales": 3835,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.Baria-7",
@@ -414,63 +435,77 @@
    "name": "Akhaura-2",
    "code": "T0867",
    "area": "B. Baria-A",
-   "mtd": 638623,
-   "current_ach": 89.9,
+   "mtd": 640167,
+   "current_ach": 90.2,
    "lm_ason": 710994,
-   "same_date_diff": -72371,
-   "same_date_pct": -10.2,
-   "remaining_to_target": 71377,
+   "same_date_diff": -70827,
+   "same_date_pct": -10.0,
+   "remaining_to_target": 69833,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 858312,
-   "expected_ach": 120.9,
-   "lo": 750581,
-   "hi": 966043,
+   "expected_month_end": 859856,
+   "expected_ach": 121.1,
+   "lo": 753108,
+   "hi": 966605,
    "history_matched": true,
    "yoy_factor": 1.1574,
    "m_target": 710000,
    "quarterly": {
-    "q_actual": 2422027,
+    "q_actual": 2423571,
     "q_target": 2280000,
-    "q_ach": 106.2
+    "q_ach": 106.3
    },
    "status": "purple",
-   "today": 0,
-   "today_cash": 0,
+   "today": 1544,
+   "today_cash": 1544,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-19",
+     "sales": 1544,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.Baria-4",
    "code": "T0551",
    "area": "B. Baria-A",
-   "mtd": 424267,
-   "current_ach": 64.8,
+   "mtd": 434675,
+   "current_ach": 66.4,
    "lm_ason": 457284,
-   "same_date_diff": -33017,
-   "same_date_pct": -7.2,
-   "remaining_to_target": 230733,
+   "same_date_diff": -22609,
+   "same_date_pct": -4.9,
+   "remaining_to_target": 220325,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 706590,
-   "expected_ach": 107.9,
-   "lo": 668209,
-   "hi": 744972,
+   "expected_month_end": 716998,
+   "expected_ach": 109.5,
+   "lo": 686931,
+   "hi": 747065,
    "history_matched": true,
    "yoy_factor": 1.1294,
    "m_target": 655000,
    "quarterly": {
-    "q_actual": 1887998,
+    "q_actual": 1898406,
     "q_target": 2115000,
-    "q_ach": 89.3
+    "q_ach": 89.8
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
+   "today": 10408,
+   "today_cash": 10408,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-19",
+     "sales": 10408,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "Akhaura-1",
