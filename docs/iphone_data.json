@@ -5,7 +5,7 @@
   "as_on_day": 26,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2026-12-26T10:31:32+06:00",
+  "last_actual_update": "2026-12-26T10:46:28+06:00",
   "last_forecast_calc": "2026-12-26",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
@@ -16,32 +16,39 @@
  "region": {
   "name": "Beacon Pharma \u2014 B.BARIA",
   "code": "R0028",
-  "mtd": 34845168,
-  "current_ach": 89.8,
+  "mtd": 34915631,
+  "current_ach": 89.9,
   "lm_ason": 38044075,
-  "same_date_diff": -3198907,
-  "same_date_pct": -8.4,
-  "remaining_to_target": 3978832,
+  "same_date_diff": -3128444,
+  "same_date_pct": -8.2,
+  "remaining_to_target": 3908369,
   "target_met": false,
   "over_amount": 0,
-  "expected_month_end": 39420758,
-  "expected_ach": 101.5,
-  "lo": 37257151,
-  "hi": 41584365,
+  "expected_month_end": 39483131,
+  "expected_ach": 101.7,
+  "lo": 37358507,
+  "hi": 41607755,
   "history_matched": true,
   "yoy_factor": 1.1804,
   "m_target": 38824000,
   "quarterly": {
-   "q_actual": 121091816,
+   "q_actual": 121162279,
    "q_target": 125873000,
-   "q_ach": 96.2
+   "q_ach": 96.3
   },
   "status": "green",
-  "today": 0,
-  "today_cash": 0,
-  "today_credit": 0,
-  "daily": [],
-  "daily_available": false
+  "today": 70463,
+  "today_cash": 63721,
+  "today_credit": 6742,
+  "daily": [
+   {
+    "date": "2026-12-26",
+    "sales": 70463,
+    "derived": false,
+    "flag": false
+   }
+  ],
+  "daily_available": true
  },
  "areas": [
   {
@@ -77,32 +84,39 @@
   {
    "name": "B. Baria-A",
    "code": "A0076",
-   "mtd": 5214689,
-   "current_ach": 86.7,
+   "mtd": 5222670,
+   "current_ach": 86.8,
    "lm_ason": 5908973,
-   "same_date_diff": -694284,
-   "same_date_pct": -11.7,
-   "remaining_to_target": 800311,
+   "same_date_diff": -686303,
+   "same_date_pct": -11.6,
+   "remaining_to_target": 792330,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 6171797,
-   "expected_ach": 102.6,
-   "lo": 5859525,
-   "hi": 6484068,
+   "expected_month_end": 6179201,
+   "expected_ach": 102.7,
+   "lo": 5871557,
+   "hi": 6486844,
    "history_matched": true,
    "yoy_factor": 1.1998,
    "m_target": 6015000,
    "quarterly": {
-    "q_actual": 18904822,
+    "q_actual": 18912803,
     "q_target": 19545000,
-    "q_ach": 96.7
+    "q_ach": 96.8
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "today": 7981,
+   "today_cash": 1238,
+   "today_credit": 6742,
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 7981,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "Nabinagar",
@@ -167,32 +181,39 @@
   {
    "name": "B. Baria-B",
    "code": "A0196",
-   "mtd": 5436741,
-   "current_ach": 91.4,
+   "mtd": 5499223,
+   "current_ach": 92.4,
    "lm_ason": 6125747,
-   "same_date_diff": -689006,
-   "same_date_pct": -11.2,
-   "remaining_to_target": 514259,
+   "same_date_diff": -626524,
+   "same_date_pct": -10.2,
+   "remaining_to_target": 451777,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 6362178,
-   "expected_ach": 106.9,
-   "lo": 5706155,
-   "hi": 7018202,
+   "expected_month_end": 6418259,
+   "expected_ach": 107.9,
+   "lo": 5797286,
+   "hi": 7039232,
    "history_matched": true,
    "yoy_factor": 1.2447,
    "m_target": 5951000,
    "quarterly": {
-    "q_actual": 19368468,
+    "q_actual": 19430950,
     "q_target": 19353000,
-    "q_ach": 100.1
+    "q_ach": 100.4
    },
    "status": "purple",
-   "today": 0,
-   "today_cash": 0,
+   "today": 62482,
+   "today_cash": 62482,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 62482,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "JIMCH",
@@ -538,32 +559,39 @@
    "name": "B.Baria-1",
    "code": "T0343",
    "area": "B. Baria-A",
-   "mtd": 506479,
-   "current_ach": 76.2,
+   "mtd": 514459,
+   "current_ach": 77.4,
    "lm_ason": 588557,
-   "same_date_diff": -82078,
-   "same_date_pct": -13.9,
-   "remaining_to_target": 158521,
+   "same_date_diff": -74098,
+   "same_date_pct": -12.6,
+   "remaining_to_target": 150541,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 633440,
-   "expected_ach": 95.3,
-   "lo": 614437,
-   "hi": 652443,
+   "expected_month_end": 641370,
+   "expected_ach": 96.4,
+   "lo": 622128,
+   "hi": 660611,
    "history_matched": true,
    "yoy_factor": 1.0453,
    "m_target": 665000,
    "quarterly": {
-    "q_actual": 1968686,
+    "q_actual": 1976666,
     "q_target": 2115000,
-    "q_ach": 93.1
+    "q_ach": 93.5
    },
    "status": "red",
-   "today": 0,
-   "today_cash": 0,
-   "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "today": 7981,
+   "today_cash": 1238,
+   "today_credit": 6742,
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 7981,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.BARIA-15",
@@ -662,94 +690,115 @@
    "name": "B.Baria-8",
    "code": "T1156",
    "area": "B. Baria-B",
-   "mtd": 517695,
-   "current_ach": 78.4,
+   "mtd": 519077,
+   "current_ach": 78.6,
    "lm_ason": 474642,
-   "same_date_diff": 43053,
-   "same_date_pct": 9.1,
-   "remaining_to_target": 142305,
+   "same_date_diff": 44435,
+   "same_date_pct": 9.4,
+   "remaining_to_target": 140923,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 716201,
-   "expected_ach": 108.5,
-   "lo": 690096,
-   "hi": 742306,
+   "expected_month_end": 717583,
+   "expected_ach": 108.7,
+   "lo": 690502,
+   "hi": 744665,
    "history_matched": true,
    "yoy_factor": 1.2174,
    "m_target": 660000,
    "quarterly": {
-    "q_actual": 1876127,
+    "q_actual": 1877509,
     "q_target": 2130000,
     "q_ach": 88.1
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
+   "today": 1382,
+   "today_cash": 1382,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 1382,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.Baria-5",
    "code": "T0907",
    "area": "B. Baria-B",
-   "mtd": 501570,
-   "current_ach": 78.4,
+   "mtd": 543816,
+   "current_ach": 85.0,
    "lm_ason": 653143,
-   "same_date_diff": -151573,
-   "same_date_pct": -23.2,
-   "remaining_to_target": 138430,
+   "same_date_diff": -109327,
+   "same_date_pct": -16.7,
+   "remaining_to_target": 96184,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 617611,
-   "expected_ach": 96.5,
-   "lo": 452581,
-   "hi": 782642,
+   "expected_month_end": 654778,
+   "expected_ach": 102.3,
+   "lo": 512977,
+   "hi": 796579,
    "history_matched": true,
    "yoy_factor": 1.2304,
    "m_target": 640000,
    "quarterly": {
-    "q_actual": 1992349,
+    "q_actual": 2034595,
     "q_target": 2070000,
-    "q_ach": 96.2
+    "q_ach": 98.3
    },
-   "status": "red",
-   "today": 0,
-   "today_cash": 0,
+   "status": "green",
+   "today": 42246,
+   "today_cash": 42246,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 42246,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "B.Baria-2",
    "code": "T0344",
    "area": "B. Baria-B",
-   "mtd": 649768,
-   "current_ach": 89.6,
+   "mtd": 655254,
+   "current_ach": 90.4,
    "lm_ason": 615440,
-   "same_date_diff": 34328,
-   "same_date_pct": 5.6,
-   "remaining_to_target": 75232,
+   "same_date_diff": 39814,
+   "same_date_pct": 6.5,
+   "remaining_to_target": 69746,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 812612,
-   "expected_ach": 112.1,
-   "lo": 775104,
-   "hi": 850120,
+   "expected_month_end": 818098,
+   "expected_ach": 112.8,
+   "lo": 777091,
+   "hi": 859105,
    "history_matched": true,
    "yoy_factor": 1.1372,
    "m_target": 725000,
    "quarterly": {
-    "q_actual": 2252788,
+    "q_actual": 2258274,
     "q_target": 2370000,
-    "q_ach": 95.1
+    "q_ach": 95.3
    },
    "status": "green",
-   "today": 0,
-   "today_cash": 0,
+   "today": 5486,
+   "today_cash": 5486,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 5486,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "BIJOY NAGAR-2",
@@ -817,32 +866,39 @@
    "name": "B.Baria-10",
    "code": "T1580",
    "area": "B. Baria-B",
-   "mtd": 614848,
-   "current_ach": 87.2,
+   "mtd": 628216,
+   "current_ach": 89.1,
    "lm_ason": 725406,
-   "same_date_diff": -110558,
-   "same_date_pct": -15.2,
-   "remaining_to_target": 90152,
+   "same_date_diff": -97190,
+   "same_date_pct": -13.4,
+   "remaining_to_target": 76784,
    "target_met": false,
    "over_amount": 0,
-   "expected_month_end": 707755,
-   "expected_ach": 100.4,
-   "lo": 587451,
-   "hi": 828058,
+   "expected_month_end": 719228,
+   "expected_ach": 102.0,
+   "lo": 606095,
+   "hi": 832361,
    "history_matched": true,
    "yoy_factor": 1.2409,
    "m_target": 705000,
    "quarterly": {
-    "q_actual": 2274114,
+    "q_actual": 2287482,
     "q_target": 2100000,
-    "q_ach": 108.3
+    "q_ach": 108.9
    },
    "status": "purple",
-   "today": 0,
-   "today_cash": 0,
+   "today": 13368,
+   "today_cash": 13368,
    "today_credit": 0,
-   "daily": [],
-   "daily_available": false
+   "daily": [
+    {
+     "date": "2026-12-26",
+     "sales": 13368,
+     "derived": false,
+     "flag": false
+    }
+   ],
+   "daily_available": true
   },
   {
    "name": "BIJOY NAGAR-1",
