@@ -5,7 +5,7 @@
   "as_on_day": 31,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2026-12-31T00:31:33+06:00",
+  "last_actual_update": "2026-12-31T00:46:32+06:00",
   "last_forecast_calc": "2026-12-30",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
@@ -37,18 +37,11 @@
    "q_ach": 99.7
   },
   "status": "green",
-  "today": 484536,
-  "today_cash": 323467,
-  "today_credit": 161069,
-  "daily": [
-   {
-    "date": "2026-12-30",
-    "sales": 484536,
-    "derived": false,
-    "flag": false
-   }
-  ],
-  "daily_available": true
+  "today": 0,
+  "today_cash": 0,
+  "today_credit": 0,
+  "daily": [],
+  "daily_available": false
  },
  "areas": [
   {
@@ -105,18 +98,11 @@
     "q_ach": 100.8
    },
    "status": "purple",
-   "today": 355132,
-   "today_cash": 249646,
-   "today_credit": 105487,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 355132,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "Nabinagar",
@@ -202,18 +188,11 @@
     "q_ach": 104.1
    },
    "status": "purple",
-   "today": 129404,
-   "today_cash": 73821,
-   "today_credit": 55583,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 129404,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "JIMCH",
@@ -332,18 +311,11 @@
     "q_ach": 98.8
    },
    "status": "green",
-   "today": 22480,
-   "today_cash": 22480,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 22480,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-3",
@@ -370,18 +342,11 @@
     "q_ach": 99.9
    },
    "status": "green",
-   "today": 9337,
-   "today_cash": 9337,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 9337,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-7",
@@ -408,18 +373,11 @@
     "q_ach": 107.1
    },
    "status": "purple",
-   "today": 80052,
-   "today_cash": 80052,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 80052,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "TONTOR-1",
@@ -446,18 +404,11 @@
     "q_ach": 92.1
    },
    "status": "red",
-   "today": 85839,
-   "today_cash": 85839,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 85839,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "Akhaura-2",
@@ -515,18 +466,11 @@
     "q_ach": 97.8
    },
    "status": "red",
-   "today": 40165,
-   "today_cash": 15015,
-   "today_credit": 25150,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 40165,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "Akhaura-1",
@@ -584,18 +528,11 @@
     "q_ach": 130.9
    },
    "status": "purple",
-   "today": 6875,
-   "today_cash": 6875,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 6875,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-1",
@@ -622,18 +559,11 @@
     "q_ach": 98.7
    },
    "status": "red",
-   "today": 29740,
-   "today_cash": 19827,
-   "today_credit": 9913,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 29740,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.BARIA-15",
@@ -660,18 +590,11 @@
     "q_ach": 95.5
    },
    "status": "green",
-   "today": 70424,
+   "today": 0,
    "today_cash": 0,
-   "today_credit": 70424,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 70424,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.BARIA-13",
@@ -698,18 +621,11 @@
     "q_ach": 98.4
    },
    "status": "red",
-   "today": 10221,
-   "today_cash": 10221,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 10221,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.BARIA-14",
@@ -736,18 +652,11 @@
     "q_ach": 69.7
    },
    "status": "green",
-   "today": 18962,
-   "today_cash": 17802,
-   "today_credit": 1159,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 18962,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-8",
@@ -774,18 +683,11 @@
     "q_ach": 93.4
    },
    "status": "red",
-   "today": 17868,
-   "today_cash": 17868,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 17868,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-5",
@@ -812,18 +714,11 @@
     "q_ach": 100.1
    },
    "status": "purple",
-   "today": 3007,
-   "today_cash": 3007,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 3007,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-2",
@@ -912,18 +807,11 @@
     "q_ach": 133.0
    },
    "status": "purple",
-   "today": 44579,
+   "today": 0,
    "today_cash": 0,
-   "today_credit": 44579,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 44579,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.Baria-10",
@@ -950,18 +838,11 @@
     "q_ach": 113.8
    },
    "status": "purple",
-   "today": 23505,
-   "today_cash": 23505,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 23505,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "BIJOY NAGAR-1",
@@ -988,18 +869,11 @@
     "q_ach": 124.2
    },
    "status": "purple",
-   "today": 1113,
-   "today_cash": 1113,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 1113,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.BARIA MEDICAL COLLEGE",
@@ -1026,18 +900,11 @@
     "q_ach": 100.5
    },
    "status": "purple",
-   "today": 3061,
-   "today_cash": 3061,
+   "today": 0,
+   "today_cash": 0,
    "today_credit": 0,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 3061,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "B.BARIA-12",
@@ -1064,18 +931,11 @@
     "q_ach": 76.5
    },
    "status": "red",
-   "today": 17310,
-   "today_cash": 7466,
-   "today_credit": 9845,
-   "daily": [
-    {
-     "date": "2026-12-30",
-     "sales": 17310,
-     "derived": false,
-     "flag": false
-    }
-   ],
-   "daily_available": true
+   "today": 0,
+   "today_cash": 0,
+   "today_credit": 0,
+   "daily": [],
+   "daily_available": false
   },
   {
    "name": "Bancharampur-3",
