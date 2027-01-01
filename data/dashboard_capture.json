@@ -1,5 +1,5 @@
 {
- "captured_at": "2027-01-01T13:31:21+06:00",
+ "captured_at": "2027-01-01T13:46:23+06:00",
  "as_on_day": 1,
  "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
  "region": [
@@ -440,7 +440,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1339",
@@ -466,7 +466,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0802",
@@ -492,7 +492,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0826",
@@ -518,7 +518,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1565",
@@ -544,7 +544,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0631",
@@ -570,7 +570,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T1584",
@@ -596,7 +596,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0723",
@@ -622,7 +622,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1838",
@@ -1042,7 +1042,7 @@
    "A0072",
    "MAULVIBAZAR(AM)",
    "T0324",
-   "RAZNAGAR-1",
+   "Raznagar-1",
    "0",
    "8,116",
    "59,305",
@@ -1068,7 +1068,7 @@
    "A0074",
    "Kulaura",
    "T0803",
-   "ROBIR BAZAR-1",
+   "Robir Bazar-1",
    "0",
    "446",
    "91,668",
@@ -1094,7 +1094,7 @@
    "A0187",
    "Sreemongol",
    "T0879",
-   "BAHUBAL-1",
+   "Bahubal-1",
    "0",
    "558",
    "1,64,309",
@@ -1635,7 +1635,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1339",
@@ -1661,7 +1661,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0802",
@@ -1687,7 +1687,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0826",
@@ -1713,7 +1713,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1565",
@@ -1739,7 +1739,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0631",
@@ -1765,7 +1765,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T1584",
@@ -1791,7 +1791,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0723",
@@ -1817,7 +1817,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1838",
@@ -2237,7 +2237,7 @@
    "A0072",
    "MAULVIBAZAR(AM)",
    "T0324",
-   "RAZNAGAR-1",
+   "Raznagar-1",
    "0",
    "8,116",
    "59,305",
@@ -2263,7 +2263,7 @@
    "A0074",
    "Kulaura",
    "T0803",
-   "ROBIR BAZAR-1",
+   "Robir Bazar-1",
    "0",
    "446",
    "91,668",
@@ -2289,7 +2289,7 @@
    "A0187",
    "Sreemongol",
    "T0879",
-   "BAHUBAL-1",
+   "Bahubal-1",
    "0",
    "558",
    "1,64,309",
