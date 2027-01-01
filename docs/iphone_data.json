@@ -5,7 +5,7 @@
   "as_on_day": 2,
   "days_in_month": 31,
   "quarter": "Q4 2026 (Oct\u2013Dec)",
-  "last_actual_update": "2027-01-02T00:31:26+06:00",
+  "last_actual_update": "2027-01-02T00:46:17+06:00",
   "last_forecast_calc": "2027-01-01",
   "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
   "backend_connected": false,
@@ -37,18 +37,11 @@
    "q_ach": 68.5
   },
   "status": "green",
-  "today": 3026953,
-  "today_cash": 239761,
-  "today_credit": 2787193,
-  "daily": [
-   {
-    "date": "2027-01-01",
-    "sales": 3026953,
-    "derived": false,
-    "flag": false
-   }
-  ],
-  "daily_available": true
+  "today": 0,
+  "today_cash": 0,
+  "today_credit": 0,
+  "daily": [],
+  "daily_available": false
  },
  "areas": [
   {
