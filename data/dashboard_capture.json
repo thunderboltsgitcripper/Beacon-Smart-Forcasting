@@ -1,25 +1,25 @@
 {
- "captured_at": "2027-01-02T19:31:24+06:00",
+ "captured_at": "2027-01-02T19:46:55+06:00",
  "as_on_day": 2,
  "source": "Beacon LiVE > LiVE Dashboard (page 1) > Region/Area/Territory Sales (Show All)",
  "region": [
   "ZONE-7",
   "R0028",
   "B.BARIA",
-  "73,667",
-  "99,695",
-  "1,73,362",
+  "1,20,857",
+  "1,83,210",
+  "3,04,067",
   "4,085",
   "4,085",
-  "3,10,683",
-  "28,85,548",
-  "31,96,231",
+  "3,57,872",
+  "29,69,064",
+  "33,26,936",
   "0",
   "0.00",
   "65,35,642",
-  "-33,39,411",
-  "30",
-  "249",
+  "-32,08,706",
+  "31",
+  "265",
   "2,488",
   "4,01,76,195",
   "0",
@@ -856,7 +856,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T0074",
@@ -882,7 +882,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T0611",
@@ -908,7 +908,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0631",
@@ -934,7 +934,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1339",
@@ -960,7 +960,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1265",
@@ -986,7 +986,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T1048",
@@ -1012,7 +1012,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1838",
@@ -1038,7 +1038,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T0076",
@@ -1064,7 +1064,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1583",
@@ -1090,7 +1090,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T0908",
@@ -1116,7 +1116,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1158",
@@ -1142,7 +1142,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1028",
@@ -1168,7 +1168,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0072",
@@ -1194,7 +1194,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0801",
@@ -1220,7 +1220,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1565",
@@ -1246,7 +1246,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T1584",
@@ -1272,7 +1272,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1429",
@@ -1298,7 +1298,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1582",
@@ -1324,7 +1324,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0909",
@@ -2181,7 +2181,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T0074",
@@ -2207,7 +2207,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T0611",
@@ -2233,7 +2233,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0631",
@@ -2259,7 +2259,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1339",
@@ -2285,7 +2285,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1265",
@@ -2311,7 +2311,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T1048",
@@ -2337,7 +2337,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1838",
@@ -2363,7 +2363,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T0076",
@@ -2389,7 +2389,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1583",
@@ -2415,7 +2415,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T0908",
@@ -2441,7 +2441,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1158",
@@ -2467,7 +2467,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1028",
@@ -2493,7 +2493,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0072",
@@ -2519,7 +2519,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0801",
@@ -2545,7 +2545,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T1565",
@@ -2571,7 +2571,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T1584",
@@ -2597,7 +2597,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T1429",
@@ -2623,7 +2623,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T1582",
@@ -2649,7 +2649,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0909",
@@ -2675,7 +2675,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0328",
@@ -2701,7 +2701,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0329",
@@ -2727,7 +2727,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T1726",
@@ -2753,7 +2753,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0024",
    "Bhairab",
    "T0073",
@@ -2779,7 +2779,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0210",
    "JIMCH",
    "T1337",
@@ -2805,7 +2805,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0444",
    "BHAIRAB-B",
    "T0723",
@@ -2831,7 +2831,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0188",
    "Madhabpur",
    "T0802",
@@ -2857,7 +2857,7 @@
   ],
   [
    "ZONE-7",
-   "BHAIRAB",
+   "Bhairab",
    "A0271",
    "Nasirnagor",
    "T0826",
@@ -3069,7 +3069,7 @@
    "A0074",
    "Kulaura",
    "T0803",
-   "ROBIR BAZAR-1",
+   "Robir Bazar-1",
    "0",
    "0",
    "0",
@@ -3173,7 +3173,7 @@
    "A0187",
    "Sreemongol",
    "T0879",
-   "BAHUBAL-1",
+   "Bahubal-1",
    "0",
    "0",
    "0",
@@ -3693,7 +3693,7 @@
    "A0072",
    "MAULVIBAZAR(AM)",
    "T0324",
-   "RAZNAGAR-1",
+   "Raznagar-1",
    "0",
    "0",
    "0",
